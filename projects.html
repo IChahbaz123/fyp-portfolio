@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | Ibrahim Chahbaz</title>
-<meta name="description" content="Course and research projects of Ibrahim Chahbaz: microchannel cold plates, a 3D-scanning rig for prosthetics, a ball-and-beam controller, urban canyon CFD, construction robot safety and UAVs.">
+<meta name="description" content="Projects of Ibrahim Chahbaz: microchannel cold plates for AI chips, a CFD solver written from scratch, a 3D-scanning rig for prosthetics, a ball-and-beam controller, urban canyon CFD, construction robot safety, an inspection drone, a VTOL UAV, a water-scooping UAV, a brain-controlled knee brace and a soft robotic arm.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=2">
 <noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 </head>
 <body>
@@ -30,16 +30,19 @@
 <div class="hero">
   <div class="wrap">
     <h1>Projects</h1>
-    <p class="sub">Four course projects from this semester and four research projects, each with its evidence and a reflection. Open "Reflection" on any project to read what it taught me.</p>
+    <p class="sub">Course, research and team projects, each with its evidence and a reflection. Open "Reflection" on any project to read what it taught me.</p>
     <ul class="jump">
       <li><a href="#fyp">Final year project</a></li>
       <li><a href="#orbitscan">OrbitScan</a></li>
       <li><a href="#ballbeam">Ball and beam</a></li>
-      <li><a href="#rom">Cold plate ROM</a></li>
+      <li><a href="#cfd">CFD solver</a></li>
       <li><a href="#canyon">Urban canyon</a></li>
       <li><a href="#hrc">Robot safety</a></li>
-      <li><a href="#drone">AI micro drone</a></li>
-      <li><a href="#uav">Firefighting UAV</a></li>
+      <li><a href="#arive">ARIVE drone</a></li>
+      <li><a href="#vtol">VTOL UAV</a></li>
+      <li><a href="#vip">Water-scooping UAV</a></li>
+      <li><a href="#bci">Knee brace</a></li>
+      <li><a href="#akhtabot">Soft arm</a></li>
       <li><a href="#more">More</a></li>
     </ul>
   </div>
@@ -51,18 +54,31 @@
     <div class="prow">
       <div class="media">
         <figure><img src="img/fyp-heatmap.jpg" alt="Heat-flux maps of the NVIDIA V100 GPU and its four HBM memory stacks for a compute-heavy and a memory-heavy workload" loading="lazy"><figcaption>The non-uniform heat-flux map of the V100 GPU that drives the whole design, built from AccelWattch power simulations.</figcaption></figure>
+        <figure><img src="img/m607-results.jpg" alt="Slide: results of the reduced-order model against Fluent after two adjustments" loading="lazy"><figcaption>The reduced-order model against Fluent: after two physical corrections it is within 0.28 K at the hot spot.</figcaption></figure>
       </div>
       <div>
         <h2 class="ptitle">Microchannel Cold Plates for AI Chips</h2>
         <p class="course">MECH 501 · Final Year Project (Group 16) · 2026 to 2027</p>
         <p>AI data centres spend 25 to 40 % of their power on cooling, and the heat leaves too cool to reuse. Our team is designing the liquid cold plate that sits on an NVIDIA V100 GPU so it can run on warm water (45 to 70 °C), keep the GPU under 105 °C and its memory under 95 °C at the lowest pumping power, and send hot enough water to a direct air capture unit that uses the heat to release captured CO<sub>2</sub>.</p>
         <p>Advisor: Dr. Issam Lakkis (AUB) · Collaborator: Prof. Omar Knio (KAUST) · Team: Afif El Bsat, Cyrine Jaber, Ibrahim Chahbaz, Serge Haddad.</p>
+        <p class="short">The model at the heart of it</p>
+        <p>The optimiser needs thousands of plate evaluations that Fluent could never run, so the design loop runs on a reduced-order model. Afif El Bsat, Serge Haddad and I built it first as our MECH 607 (Micro Flows) project with Prof. Lakkis. The plate is cut into blocks joined by conduction, convection and caloric resistances, and the water is marched down each channel. I built the GPU heat-flux map, the pressure circuit of each channel and the developing-flow closures for the Nusselt number and friction. Against a 9.5-million-cell Fluent run of a copper plate with 23 channels at 237.8 W, the plain model was 1.3 K hot and 14 % high in pressure drop; adding fin conduction and a wall-viscosity correction brought it to 0.28 K and 2.6 %.</p>
         <div class="docs">
           <a class="btn" href="fyp-highlights.html">FYP journey and reflection</a>
           <a class="btn ghost" href="docs/fyp-fall-presentation.pdf" target="_blank" rel="noopener">Fall presentation (PDF)</a>
           <a class="btn ghost" href="docs/fyp-project-agreement-pdaf.pdf" target="_blank" rel="noopener">Project agreement (PDF)</a>
+          <a class="btn ghost" href="docs/mech607-straight-channel-rom-slides.pdf" target="_blank" rel="noopener">Reduced-order model slides (PDF)</a>
         </div>
         <ul class="tags"><li>Ansys Fluent</li><li>MATLAB ROM</li><li>HPC</li><li>Correlation fitting</li><li>NSGA-II</li></ul>
+        <details class="more">
+          <summary>Reflection on the reduced-order model</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> Uniform-flux correlations only tell you the outlet temperature. A real GPU has hot cores next to cooler memory, so every block needs its own wall temperature.</p>
+            <p><span class="prompt">My learning journey.</span> I learned how much physics sits inside one closure: where the flow is still developing, which of three Nusselt regions a block is in, and how viscosity changes by almost half between 40 and 80 °C.</p>
+            <p><span class="prompt">Challenges and growth.</span> Our first comparison with Fluent was off. Rather than add a fudge factor, we asked which physics was missing, found two (heat spreading through the fins and thinner water at the hot wall), and each correction had a clear reason.</p>
+            <p><span class="prompt">Next steps.</span> Extending the model to wavy channels with the correlation our team fitted from CFD, then running the optimiser. The full FYP reflection is on the <a href="fyp-highlights.html">FYP Highlights</a> page.</p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -147,30 +163,43 @@
 </article>
 <div class="divider" aria-hidden="true"></div>
 
-<!-- 4. MECH 607 ROM -->
-<article class="project" id="rom">
+<!-- 4. MECH 663 CFD solver -->
+<article class="project" id="cfd">
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/m607-heatflux.jpg" alt="Slide: heat flux per streaming multiprocessor on the V100 for compute-heavy workloads" loading="lazy"><figcaption>My slides: heat flux per streaming multiprocessor, from AccelWattch runs of two tensor-core workloads.</figcaption></figure>
-        <figure><img src="img/m607-results.jpg" alt="Slide: results of the reduced-order model against Fluent after two adjustments" loading="lazy"><figcaption>After two physical corrections, the model is within 0.28 K of Fluent at the hot spot.</figcaption></figure>
+        <figure><img src="img/m663-diffusion.jpg" alt="A skewed quadrilateral domain meshed with a 20 by 20 non-orthogonal grid, and the temperature field computed on a 300 by 300 grid" loading="lazy"><figcaption>Assignment 1: the non-orthogonal grid (20 × 20) and the temperature field on the finest grid (300 × 300).</figcaption></figure>
+        <figure><img src="img/m663-convection.jpg" alt="A step profile convected at 45 degrees: smeared by the upwind scheme, sharp with the modified SMART scheme" loading="lazy"><figcaption>Assignment 2: the same step profile carried at 45°. Upwind (left) smears it; modified SMART (right) keeps it sharp.</figcaption></figure>
+        <figure><img src="img/m663-transient.jpg" alt="Log-log plot of error against time step: slope 1 for backward Euler, slope 2 for Crank-Nicolson" loading="lazy" style="max-width:340px"><figcaption>Assignment 3: error against time step. The slopes confirm first order for backward Euler and second order for Crank-Nicolson.</figcaption></figure>
       </div>
       <div>
-        <h2 class="ptitle">A Reduced-Order Model of a Cold Plate</h2>
-        <p class="course">MECH 607 · Micro Flows Fundamentals and Applications · Fall 2026</p>
-        <p>A course project with Afif El Bsat and Serge Haddad, taught by Prof. Issam Lakkis: can a fast block model of a straight microchannel cold plate capture the hot spots of a GPU under a non-uniform heat map, even though the classic correlations assume uniform heating?</p>
-        <p>The plate is cut into blocks, each with one solid temperature, joined by conduction, convection and caloric resistances and solved as one sparse system while the water is marched down each channel. I built the GPU heat-flux map, the pressure circuit of each channel and the developing-flow closures for the Nusselt number and friction. Against a 9.5-million-cell Fluent run of a copper plate with 23 channels at 237.8 W, the plain model was 1.3 K hot and 14 % high in pressure drop; adding fin conduction and a wall-viscosity correction brought it to 0.28 K and 2.6 %.</p>
-        <div class="docs">
-          <a class="btn" href="docs/mech607-straight-channel-rom-slides.pdf" target="_blank" rel="noopener">Project slides (PDF, 26 slides)</a>
+        <h2 class="ptitle">A CFD Solver Written from Scratch</h2>
+        <p class="course">MECH 663 · Computational Fluid Dynamics · Dr. Fadl Moukalled · Spring 2026</p>
+        <p>I use Ansys Fluent in my research, and I wanted to know exactly what it does. In this course I wrote my own finite-volume solver in MATLAB for two-dimensional, non-orthogonal structured grids, and grew it with each assignment.</p>
+        <ul>
+          <li><b>Diffusion:</b> heat conduction with a temperature-dependent conductivity and source on a skewed quadrilateral, with fixed-temperature, insulated and convective walls. Over-relaxed non-orthogonal correction, Green-Gauss gradients, line-by-line TDMA and Gauss-Seidel solvers. A grid study from 20 × 20 to 300 × 300 cells settled at 327.3 K, with 0.04 K between the last two grids.</li>
+          <li><b>Convection:</b> first-order upwind and the modified SMART high-resolution scheme, added through deferred correction and tested on a step profile carried at 45°.</li>
+          <li><b>Unsteady:</b> backward Euler and Crank-Nicolson time stepping, checked against the analytical solution. Crank-Nicolson's error was about 60 to 65 % of backward Euler's, and the measured orders were 1 and 2.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>9 grids</b><span>from 20 × 20 to 300 × 300 cells</span></div>
+          <div class="fact"><b>0.04 K</b><span>change between the two finest grids</span></div>
+          <div class="fact"><b>4 schemes</b><span>two in space, two in time</span></div>
+          <div class="fact"><b>1 and 2</b><span>measured orders of accuracy in time</span></div>
         </div>
-        <ul class="tags"><li>Conjugate heat transfer</li><li>Developing flow</li><li>MATLAB</li><li>AccelWattch</li></ul>
+        <div class="docs">
+          <a class="btn" href="docs/mech663-a1-diffusion-solver.pdf" target="_blank" rel="noopener">Diffusion solver report (PDF, 39 pages)</a>
+          <a class="btn ghost" href="docs/mech663-a2-convection.pdf" target="_blank" rel="noopener">Convection report (PDF)</a>
+          <a class="btn ghost" href="docs/mech663-a3-unsteady.pdf" target="_blank" rel="noopener">Unsteady report (PDF)</a>
+        </div>
+        <ul class="tags"><li>Finite volume method</li><li>MATLAB</li><li>Non-orthogonal grids</li><li>High-resolution schemes</li><li>Verification</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Uniform-flux correlations only tell you the outlet temperature. A real GPU has hot cores next to cooler memory, so every block needs its own wall temperature.</p>
-            <p><span class="prompt">My learning journey.</span> I learned how much physics sits inside one closure: where the flow is still developing, which of three Nusselt regions a block is in, and how viscosity changes by almost half between 40 and 80 °C.</p>
-            <p><span class="prompt">Challenges and growth.</span> Our first comparison with Fluent was off. Rather than add a fudge factor, we asked which physics was missing, found two (heat spreading through the fins and thinner water at the hot wall), and each correction had a clear reason.</p>
-            <p><span class="prompt">Impact and next steps.</span> This model is now the engine of our FYP optimiser, which needs thousands of evaluations that Fluent could never run. Next it is extended to wavy channels with the correlation our team fitted from CFD.</p>
+            <p><span class="prompt">The starting point.</span> Before this course, Fluent was a black box to me: I knew which settings to choose but not what they did inside.</p>
+            <p><span class="prompt">My learning journey.</span> Writing every piece myself, from surface vectors and interpolation factors to the extra diffusion term that a skewed grid creates, showed me where numerical error comes from and why mesh quality matters.</p>
+            <p><span class="prompt">Challenges and growth.</span> My first grid study gave answers that jumped around. The cause was the convergence tolerance: the non-orthogonal correction had not settled, so I tightened it to 10<sup>-8</sup> and the study converged. The SMART scheme also needed under-relaxation to converge. A solution is only as good as its convergence.</p>
+            <p><span class="prompt">Impact and next steps.</span> I now read Fluent's settings as choices with consequences. When our wavy-channel runs in the FYP would not converge, I knew to check whether the flow itself had become unsteady before blaming the mesh.</p>
           </div>
         </details>
       </div>
@@ -195,8 +224,8 @@
         <h2 class="ptitle">Cooling Streets with Sunlight</h2>
         <p class="course">Research · Dr. Issam Lakkis · January 2026 to now</p>
         <p>Streets between tall buildings trap hot, still air. The idea we are testing is to make one facade absorb sunlight on purpose (with selective coatings) and keep the other cool (with reflective coatings), so the temperature difference drives air out of the canyon without fans, even on days with no wind.</p>
-        <p>I built the Ansys Fluent model with solar radiation and ran it on the AUB Octopus HPC cluster, compared five facade strategies, chose the best one and swept wind speeds of 0, 1, 3 and 5 m/s to see how the air changes per hour respond. The work is being prepared as a paper for Urban Transitions 2026.</p>
-        <p class="muted" style="font-size:14px">The full report is unpublished work for a paper, so only figures are shown here.</p>
+        <p>I built the Ansys Fluent model with solar radiation and ran it on the AUB Octopus HPC cluster, compared five facade strategies, chose the best one and swept wind speeds of 0, 1, 3 and 5 m/s to see how the air changes per hour respond.</p>
+        <p class="muted" style="font-size:14px">The full report is unpublished, so only figures are shown here.</p>
         <ul class="tags"><li>Ansys Fluent</li><li>Solar radiation</li><li>Natural convection</li><li>HPC</li></ul>
         <details class="more">
           <summary>Reflection</summary>
@@ -204,7 +233,7 @@
             <p><span class="prompt">The starting point.</span> Mediterranean cities like Beirut get hotter every summer, and mechanical cooling makes the street hotter still. I wanted a passive answer.</p>
             <p><span class="prompt">My learning journey.</span> Buoyant flow is unsteady, and a steady laminar run can look converged while hiding what really happens. I learned to screen ideas with cheap runs and confirm the winner with fully converged transient turbulent runs.</p>
             <p><span class="prompt">Challenges and growth.</span> Every boundary condition mattered, from facade emissivity to the outside heat transfer coefficient. A simulation is an experiment: plan it, validate it and question each input.</p>
-            <p><span class="prompt">Impact and next steps.</span> Next are moving the heated patches to maximise ventilation, a mesh independence study, a thermal comfort evaluation and the paper.</p>
+            <p><span class="prompt">Impact and next steps.</span> Next are moving the heated patches to maximise ventilation, a mesh independence study and a thermal comfort evaluation.</p>
           </div>
         </details>
       </div>
@@ -243,7 +272,7 @@
         <h2 class="ptitle">Robot Safety in 3D Concrete Printing</h2>
         <p class="course">Research · Dr. Hiam Khoury · September 2025 to now · EC3 2026</p>
         <p>Large 3D concrete printers work next to people, and most safety systems only look at distance. Our work adds the worker's state: a stressed or tired worker near the gantry is a different risk from a calm one, and current standards (ISO/ASTM 52939:2023) leave this gap open.</p>
-        <p>The system has two layers. Wearable sensors feed machine-learning models of stress, cognitive load, fatigue and fear; UWB and LiDAR measure distance. Together they set the printer's speed. A supervisory controller was validated across 50 simulation scenarios with no critical safety violation. The taxonomy and digital-twin architecture were presented as paper 473 at EC3 2026 in Corfu, and a second paper (PRISM) is submitted to ICCBEI 2027.</p>
+        <p>The system has two layers. Wearable sensors feed machine-learning models of stress, cognitive load, fatigue and fear; UWB and LiDAR measure distance. Together they set the printer's speed. A supervisory controller was validated across 50 simulation scenarios with no critical safety violation. The taxonomy and digital-twin architecture were presented as paper 473 at EC3 2026 in Corfu, and a second paper, PRISM, is in progress.</p>
         <ul class="tags"><li>Python</li><li>Machine learning</li><li>Sensor fusion</li><li>Digital twins</li></ul>
         <details class="more">
           <summary>Reflection</summary>
@@ -260,26 +289,45 @@
 </article>
 <div class="divider" aria-hidden="true"></div>
 
-<!-- 7. Drone -->
-<article class="project" id="drone">
+<!-- 7. ARIVE -->
+<article class="project" id="arive">
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/drone-sim.jpg" alt="Simulation: outside view of the drone and the drone camera detecting two people" loading="lazy"><figcaption>Simulation: outside view (left) and the drone camera (right) detecting two people.</figcaption></figure>
-        <figure><img src="img/drone-track.jpg" alt="The agent locks onto one person and steers to follow them" loading="lazy"><figcaption>The agent locks onto one person and steers to follow them.</figcaption></figure>
+        <figure><img src="img/arive-scout.jpg" alt="Map of a building floor showing the area the drone saw in blue and the path it flew while exploring on its own" loading="lazy"><figcaption>A full scout mission in simulation: the drone explores a floor it has never seen (blue: what it saw, line: its path), maps it, comes home and lands.</figcaption></figure>
+        <div class="thumbs">
+          <figure><img src="img/arive-sim.jpg" alt="Gazebo simulation of a building under construction, with the drone flying inside" loading="lazy"></figure>
+          <figure><img src="img/arive-semantic.jpg" alt="3D LiDAR map of a hall labelled by a neural network into ceiling, floor, wall, beam and clutter" loading="lazy"></figure>
+        </div>
+        <figcaption>Left: a real building floor rebuilt in Gazebo from its plans. Right: the drone's 3D map labelled by a neural network (walls, floor, ceiling, beams, clutter).</figcaption>
       </div>
       <div>
-        <h2 class="ptitle">A Vision-Language Micro Drone</h2>
-        <p class="course">Research · Dr. Bilal Kaddouh · Summer 2026</p>
-        <p>Most indoor drones fly pre-programmed missions. A drone driven by a vision-language model can take an order like "find the person" and work out what to do, but such models usually need a drone of 200 g or more, or a cloud link.</p>
-        <p>My approach splits the work: a small, fast model onboard handles perception and safety, and a larger reasoning model offboard plans over a low-bandwidth text link. I built the agent stack first on a larger simulated drone in PX4 SITL with Gazebo; it flies autonomously in simulation and is about 90 % ready to move to a sub-100 g airframe.</p>
-        <div class="docs"><a class="btn" href="docs/micro-drone-proposal.pdf" target="_blank" rel="noopener">Research proposal (PDF, 5 pages)</a></div>
-        <ul class="tags"><li>PX4 SITL</li><li>Gazebo</li><li>Vision-language models</li><li>Python</li></ul>
+        <h2 class="ptitle">ARIVE: A Drone That Inspects Construction Sites</h2>
+        <p class="course">Research · Dr. Bilal Kaddouh · LINK programme · Summer 2026 to now</p>
+        <p>ARIVE (Autonomous Robotic Inspection and Validation for Construction Environments) is an 18-month research project of the LINK programme, led by AUB and AUB Mediterraneo with Drs. Kaddouh, Papallas, Khoury, Hussein and Abou Ibrahim. Robots inspect a building while it is being built, compare what is there with the design model (BIM), and report problems to a digital twin.</p>
+        <p>My part is the drone: the first pass that explores and maps an unknown floor, and the first inspection checks. It grew out of my summer project, a vision-language agent for a sub-100 g indoor drone, where I built the PX4 and Gazebo simulation stack it now uses.</p>
+        <p class="short">What I built and tested</p>
+        <ul>
+          <li><b>Flying with no GPS:</b> a PX4 drone in Gazebo, on real building floors rebuilt from their plans, flying on its own LiDAR SLAM. I chose the SLAM by test: Point-LIO reaches 2.5 to 6 cm on real drone and building-site recordings.</li>
+          <li><b>A full scout mission:</b> take-off, exploration with no plan, stopping for people, mapping, return and landing, with 89.1 % of the floor seen and the map lined up with the BIM model to 0.8 cm.</li>
+          <li><b>A labelled 3D map:</b> neural networks that sort the map into walls, floor, ceiling, columns and clutter. Retrained on our floors, PointNet++ removes 89 % of the clutter (the published model: 58 %).</li>
+          <li><b>Inspection:</b> a trained camera detector merged with the LiDAR map, measuring limits found against a surveyor's scan (column size to 2 mm from 3 to 6 m), and all 35 tolerance checks of the concrete standard written as 40 automatic rule cards.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>89.1 %</b><span>of the floor seen on a scout mission</span></div>
+          <div class="fact"><b>0.8 cm</b><span>map to BIM alignment</span></div>
+          <div class="fact"><b>2.5 to 6 cm</b><span>SLAM error on real recordings</span></div>
+          <div class="fact"><b>2 mm</b><span>column size, measured from 3 to 6 m</span></div>
+        </div>
+        <div class="docs"><a class="btn" href="docs/micro-drone-proposal.pdf" target="_blank" rel="noopener">Micro drone proposal, where it started (PDF)</a></div>
+        <ul class="tags"><li>PX4 SITL</li><li>Gazebo</li><li>LiDAR SLAM</li><li>Point clouds</li><li>YOLO</li><li>BIM</li><li>Python</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">Challenges and growth.</span> Hardware is slow and expensive to break, so I followed one rule: brain before body. Prove all the software in simulation, then port it to a micro drone that only has to solve the miniaturisation problem.</p>
-            <p><span class="prompt">Impact and takeaways.</span> De-risking the cheap parts first is now how I plan every project, including the FYP, where the reduced-order model is proven before any optimisation.</p>
+            <p><span class="prompt">The starting point.</span> Hardware is slow and expensive to break, so I followed one rule: brain before body. Prove the software in simulation first, then fly it.</p>
+            <p><span class="prompt">My learning journey.</span> This was my first long research project with a team across two campuses. I learned to write my test rules down before the first SLAM run, and to record every decision with its reason, so results could be compared fairly weeks later.</p>
+            <p><span class="prompt">Challenges and growth.</span> Early SLAM results on one dataset looked poor. The cause was not the method but a timing fault in the data: the scans were stamped at their end. Correcting it dropped the errors from 5 to 11 cm to 2.5 to 5 cm and changed which method ranked first. Check the data before you judge the method. Ready-made detectors also found at most 28 % of the columns, which is why we trained our own.</p>
+            <p><span class="prompt">Impact and next steps.</span> The scout loop works in simulation. Next is moving it to the lab's real drone and testing the labelled map and the checks on real building sites.</p>
           </div>
         </details>
       </div>
@@ -288,25 +336,207 @@
 </article>
 <div class="divider" aria-hidden="true"></div>
 
-<!-- 8. UAV -->
-<article class="project" id="uav">
+<!-- 8. VTOL -->
+<article class="project" id="vtol">
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/uav-cad.jpg" alt="CAD assembly of the UAV airframe with distances from the centre of gravity to a lift motor" loading="lazy"><figcaption>CAD assembly: distances from the centre of gravity to a lift motor.</figcaption></figure>
-        <figure><img src="img/uav-tail-fea.jpg" alt="FEA of the tail showing stress concentrated mid-span" loading="lazy"><figcaption>FEA of the tail: stress concentrates mid-span, where ribs and spars were added.</figcaption></figure>
+        <figure><img src="img/vtol-render.jpg" alt="3D render of the fixed-wing VTOL UAV: a long straight wing, two booms with four lift motors, a pod fuselage and a V-tail" loading="lazy"><figcaption>The VTOL airframe, rendered for this portfolio from the model I prepared for the flight simulator: four lift motors on two booms, a cruise motor and a V-tail.</figcaption></figure>
+        <div class="thumbs">
+          <figure><img src="img/vtol-tail-buckling.jpg" alt="Ansys result: first buckling mode of the V-tail skin, a small dimple near the root" loading="lazy"></figure>
+          <figure><img src="img/uav-cad.jpg" alt="CAD assembly with measured distances from the centre of gravity to a lift motor" loading="lazy"></figure>
+        </div>
+        <figcaption>Left: the first buckling mode of the V-tail skin, a dimple near the root. Right: motor positions measured from the centre of gravity for the simulator model.</figcaption>
       </div>
       <div>
-        <h2 class="ptitle">A UAV for Wildfire Response</h2>
-        <p class="course">Vertically Integrated Projects (VIP) · Dr. Bilal Kaddouh · 2026</p>
-        <p>Lebanon loses forest to wildfires every year, and the first 30 to 60 minutes decide how far a fire spreads. Our VIP group works on small electric aircraft that could detect fires and drop water, using a scaled CL-415 water bomber as the reference.</p>
-        <p>I sized a small amphibious water-scooping concept (about 2 m span, 2 to 4 kg of water), adding seaplane hull methods to a standard sizing workflow, and built the full CAD assembly and tail FEA of the team's airframe against FAR Part 23 load cases.</p>
-        <ul class="tags"><li>Aircraft sizing</li><li>SOLIDWORKS</li><li>Ansys FEA</li><li>XFOIL</li></ul>
+        <h2 class="ptitle">A Fixed-Wing VTOL UAV</h2>
+        <p class="course">LAAS VTOL Technical Team · Flight controls and structures · September 2025 to now</p>
+        <p>The Lebanese Aerospace and Automotive Society team is building a fixed-wing VTOL UAV for emergency medical delivery. It takes off and lands like a quadcopter on four lift motors, then flies forward on a cruise propeller like a plane, so it needs no runway but keeps a plane's range.</p>
+        <p class="short">My part</p>
+        <ul>
+          <li><b>Flight simulation:</b> I lead the controls team's PX4 SITL work in Gazebo. I built the aircraft's simulator model, with each motor placed relative to the centre of gravity from the CAD, so the hover-to-cruise transition and PID tuning can be tested before anything flies.</li>
+          <li><b>V-tail FEA in Ansys:</b> a shell model of the carbon skin with solid spars and ribs, loaded with 550 Pa (never-exceed speed of 28 m/s, tail lift coefficient 0.8, factor 1.5). I compared 0.5, 0.75 and 1.0 mm skins.</li>
+          <li><b>Propulsion:</b> motor and propeller matching within the mass budget.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>0.75 mm</b><span>carbon skin recommended (3 plies)</span></div>
+          <div class="fact"><b>2.9 ×</b><span>buckling margin after a 1.5 knockdown</span></div>
+          <div class="fact"><b>4.4 mm</b><span>tail tip deflection at ultimate load</span></div>
+          <div class="fact"><b>0.34 kg</b><span>per tail surface</span></div>
+        </div>
+        <div class="docs"><a class="btn" href="docs/vtol-vtail-fea-report.pdf" target="_blank" rel="noopener">V-tail FEA report (PDF, 5 pages)</a></div>
+        <ul class="tags"><li>PX4 SITL</li><li>Gazebo</li><li>Ansys Mechanical</li><li>Composites</li><li>Buckling</li><li>SOLIDWORKS</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">Challenges and growth.</span> A seaplane has to beat the hydrodynamic drag hump at take-off while carrying water, a constraint normal UAV sizing ignores. I also checked the airfoil at the real, low Reynolds number instead of textbook values.</p>
-            <p><span class="prompt">Impact and takeaways.</span> Textbook methods come with assumptions. Find them before you trust the numbers.</p>
+            <p><span class="prompt">Theory meets practice.</span> Stress was never the problem in the tail: every skin was far below its allowable. Buckling of the top skin near the root decided the thickness, and at 0.5 mm the margin was too small once imperfections were included. The obvious check is not always the one that governs.</p>
+            <p><span class="prompt">Challenges and growth.</span> My first simulator model placed the motors wrong. The exported mesh had quietly moved its origin, so every distance from the centre of gravity was off. I caught it by checking the numbers against a second CAD tool, and now I verify coordinate frames before trusting any exported geometry.</p>
+            <p><span class="prompt">Next steps.</span> The tail's first vibration mode is about 34 Hz, close to 2,000 RPM, so it must be checked against the motor and propeller speeds, with a finer mesh to confirm the results.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 9. VIP water-scooping UAV -->
+<article class="project" id="vip">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <figure><img src="img/vip-assembly.jpg" alt="CAD of the amphibious UAV: a flying-boat hull fuselage with a high wing" loading="lazy"><figcaption>My first-pass assembly: a CL-415-proportioned fuselage with a planing hull and the 2.51 m wing.</figcaption></figure>
+        <figure><img src="img/vip-polars.jpg" alt="Chart of lift curves and drag polars of six airfoils at Reynolds number 300,000, with NACA 4417 highlighted" loading="lazy"><figcaption>Chart drawn for this portfolio from my XFLR5 results: the six airfoils I screened, with the chosen NACA 4417 in orange.</figcaption></figure>
+        <div class="thumbs">
+          <figure><img src="img/vip-wing-structure.jpg" alt="Wing internal structure: ribs, two spars and skin bays" loading="lazy"></figure>
+          <figure><img src="img/vip-wing-fea.jpg" alt="Ansys result: deformation of the wing under a 6.6 g pull-up" loading="lazy"></figure>
+        </div>
+        <figcaption>Left: the wing's internal structure (15 ribs, two spars). Right: the wing's deformation in the 6.6 g pull-up case.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">A Water-Scooping UAV for Wildfires</h2>
+        <p class="course">Vertically Integrated Projects (VIP) · Dr. Bilal Kaddouh · Spring 2026</p>
+        <p>Lebanon loses forest to wildfires every year, and the first 30 to 60 minutes decide how far a fire spreads. The VIP firefighting group is scaling the Canadair CL-415 water bomber down to a 2 m-class amphibious UAV that can test control and vision systems before a real fleet is built.</p>
+        <p>When I joined for a semester, the team had a hull drawing and a water-tank prototype but no sizing: no weight, wing area or power. My work filled that gap, step by step.</p>
+        <ul>
+          <li><b>Sizing:</b> a 16-step Python tool that closes the weight loop: 10.5 kg take-off mass, 2.51 m span, 0.698 m² wing, 719 W, stall at 13.2 m/s.</li>
+          <li><b>Airfoils:</b> six candidates screened in XFLR5 from Re = 150,000 to 700,000. The team's original 23-series had 56 % more drag at cruise; NACA 4417 was chosen because it is easier to build than the slightly better 4412.</li>
+          <li><b>CAD:</b> a planing hull from the classic NACA seaplane literature, the fuselage, and a two-spar wing with 15 ribs and flaperons.</li>
+          <li><b>Wing FEA in Ansys</b> against FAR Part 23: a 6.6 g pull-up, a −2.64 g push-over and a yawed water landing. All passed, the lowest safety factor being 10.5.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>10.5 kg</b><span>sized take-off mass</span></div>
+          <div class="fact"><b>2.51 m</b><span>wingspan, under the 3 m limit</span></div>
+          <div class="fact"><b>3 cases</b><span>FAR Part 23 load cases passed</span></div>
+          <div class="fact"><b>7.35 kg</b><span>wing mass: the problem found</span></div>
+        </div>
+        <div class="docs"><a class="btn" href="docs/vip-amphibious-uav-report.pdf" target="_blank" rel="noopener">My final VIP report (PDF, 26 pages)</a></div>
+        <ul class="tags"><li>Aircraft sizing</li><li>Python</li><li>XFLR5</li><li>SOLIDWORKS</li><li>Ansys FEA</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> The team had drawn a hull and chosen airfoils before anyone knew how heavy the aircraft would be. Numbers had to come before drawings.</p>
+            <p><span class="prompt">Challenges and growth.</span> The wing passed every load case with huge margins, and that was the warning: it weighed 7.35 kg, more than the 6.1 kg budget for the whole empty aircraft. A design that passes FEA is not finished; a safety factor of 10 means material that should not be there.</p>
+            <p><span class="prompt">Impact and next steps.</span> I left the group a clear path: thinner spars, a 0.5 mm skin (about 2 kg saved) and lighter ribs, then the fuselage structure and a full-aircraft CFD check of the drag assumptions.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 10. BCI knee brace -->
+<article class="project" id="bci">
+  <div class="wrap">
+    <div class="prow flip">
+      <div class="media">
+        <div class="svgbox fit">
+<svg viewBox="0 0 760 330" role="img" aria-label="Signal flow of the brain-controlled knee brace: EEG through EEGNet and EMG from three leg muscles are fused into one movement decision that drives the brace">
+<defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>
+<linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#3c55b1" stop-opacity=".12"/><stop offset="1" stop-color="#c8703c" stop-opacity=".12"/></linearGradient></defs>
+<g font-size="13">
+<rect x="6" y="6" width="748" height="318" rx="16" fill="url(#gb)"/>
+<g transform="translate(40,40)">
+<ellipse cx="40" cy="34" rx="34" ry="30" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<g fill="var(--blue)"><circle cx="22" cy="20" r="4"/><circle cx="40" cy="12" r="4"/><circle cx="58" cy="20" r="4"/><circle cx="28" cy="40" r="4"/><circle cx="52" cy="40" r="4"/></g>
+<text x="0" y="86" font-weight="600">EEG headset</text><text x="0" y="104" fill="var(--mute)">brain signals</text></g>
+<g transform="translate(40,190)">
+<path d="M30 0 C 18 30, 22 70, 34 100 L 52 100 C 58 70, 60 30, 50 0 Z" fill="#fff" stroke="var(--heat)" stroke-width="2"/>
+<g fill="var(--heat)"><rect x="24" y="22" width="10" height="6" rx="2"/><rect x="44" y="40" width="10" height="6" rx="2"/><rect x="28" y="64" width="10" height="6" rx="2"/></g>
+<text x="76" y="44" font-weight="600">EMG on 3</text><text x="76" y="62" font-weight="600">leg muscles</text><text x="76" y="80" fill="var(--mute)">Arduino, 42 ms</text></g>
+<rect x="200" y="50" width="170" height="70" rx="12" fill="#fff" stroke="var(--blue)" stroke-width="1.5"/><text x="214" y="78" font-weight="600">EEGNet (PyTorch)</text><text x="214" y="100">movement intent, 76.2 %</text>
+<rect x="400" y="125" width="150" height="80" rx="12" fill="#fff" stroke="var(--blue)" stroke-width="2"/><text x="414" y="156" font-weight="600">Fusion</text><text x="414" y="176">both must agree:</text><text x="414" y="194">redundant control</text>
+<rect x="590" y="125" width="140" height="80" rx="12" fill="#fff" stroke="var(--heat)" stroke-width="2"/><text x="604" y="156" font-weight="600">Knee brace</text><text x="604" y="176">assist the step</text><text x="604" y="194" fill="var(--mute)">under 100 ms</text>
+<line x1="120" y1="80" x2="198" y2="84" stroke="var(--mute)" stroke-width="2" marker-end="url(#arb)"/>
+<line x1="370" y1="95" x2="420" y2="123" stroke="var(--mute)" stroke-width="2" marker-end="url(#arb)"/>
+<line x1="210" y1="250" x2="420" y2="207" stroke="var(--mute)" stroke-width="2" marker-end="url(#arb)"/>
+<line x1="550" y1="165" x2="588" y2="165" stroke="var(--mute)" stroke-width="2" marker-end="url(#arb)"/>
+</g></svg>
+        </div>
+        <figcaption>Signal flow, drawn for this portfolio: brain and muscle signals must agree before the brace moves.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">A Brain-Controlled Knee Brace</h2>
+        <p class="course">Independent project · September 2025 to now</p>
+        <p>People recovering from injury or living with weak legs could walk more easily with a powered knee brace, but the brace has to know when they want to move. I built a brain-computer interface that combines brain signals (EEG) with muscle signals (EMG) to detect that intent, using consumer-grade sensors to keep it affordable.</p>
+        <ul>
+          <li>An EEGNet deep-learning model in PyTorch that detects movement intent from EEG at 76.2 % accuracy.</li>
+          <li>A real-time EMG system on an Arduino that monitors three leg muscles with 42 ms latency.</li>
+          <li>A fusion algorithm that combines both signals for redundant control, with an end-to-end response under 100 ms.</li>
+          <li>FEA of the brace structure in SOLIDWORKS under walking loads.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>76.2 %</b><span>intent detection accuracy</span></div>
+          <div class="fact"><b>42 ms</b><span>EMG latency</span></div>
+          <div class="fact"><b>&lt; 100 ms</b><span>end-to-end response</span></div>
+          <div class="fact"><b>282</b><span>test intervals checked</span></div>
+        </div>
+        <ul class="tags"><li>PyTorch</li><li>Signal processing</li><li>Arduino</li><li>SOLIDWORKS</li><li>FEA</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">My learning journey.</span> Brain signals from a consumer headset are noisy, and 76 % is not good enough to move someone's leg on its own. Instead of trusting one signal, the design asks two independent ones to agree, the same idea as redundancy in aircraft controls.</p>
+            <p><span class="prompt">Next steps.</span> Testing on more people and longer sessions, and closing the loop with the brace's actuator.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 11. Akhtabot -->
+<article class="project" id="akhtabot">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <div class="svgbox fit">
+<svg viewBox="0 0 760 330" role="img" aria-label="Diagram of a cable-driven continuum arm curling around a berry, with stepper motors pulling three cables and a camera spotting ripe berries">
+<defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#3c55b1" stop-opacity=".10"/><stop offset="1" stop-color="#c8703c" stop-opacity=".14"/></linearGradient></defs>
+<rect x="6" y="6" width="748" height="318" rx="16" fill="url(#ga)"/>
+<g font-size="13">
+<rect x="40" y="230" width="150" height="60" rx="10" fill="#fff" stroke="var(--blue)" stroke-width="1.5"/><text x="54" y="256" font-weight="600">3 stepper motors</text><text x="54" y="276">pull and release cables</text>
+<g id="arm">
+<circle cx="200" cy="200" r="30" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="250" cy="168" r="27" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="298" cy="142" r="24" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="343" cy="124" r="21" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="384" cy="114" r="18" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="420" cy="112" r="15.5" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="451" cy="118" r="13" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="476" cy="131" r="11" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="493" cy="150" r="9" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="499" cy="170" r="7.5" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="494" cy="187" r="6" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+<circle cx="482" cy="197" r="5" fill="#fff" stroke="var(--blue)" stroke-width="2"/>
+</g>
+<path d="M120 230 C 180 190, 300 120, 420 100 S 500 140, 486 190" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<path d="M120 230 C 190 215, 310 160, 425 128 S 485 160, 478 196" fill="none" stroke="var(--heat)" stroke-width="1.6" stroke-dasharray="4 4"/>
+<circle cx="463" cy="172" r="15" fill="#c0392b"/><path d="M463 157 l-4 -7 M463 157 l5 -6" stroke="#2e7d32" stroke-width="2.5"/>
+<text x="290" y="240" font-weight="600">TPU continuum arm</text><text x="290" y="258">curls around fragile fruit</text><text x="290" y="276" fill="var(--mute)">dashed: tension cables</text>
+<rect x="590" y="40" width="130" height="80" rx="10" fill="#fff" stroke="var(--heat)" stroke-width="1.5"/><circle cx="615" cy="80" r="12" fill="none" stroke="var(--heat)" stroke-width="2"/><text x="634" y="76" font-weight="600">Camera</text><text x="634" y="94">finds ripe</text><text x="634" y="110">berries</text>
+<line x1="590" y1="100" x2="482" y2="160" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 4"/>
+<rect x="585" y="230" width="140" height="60" rx="10" fill="#fff" stroke="var(--line)"/><text x="599" y="256" font-weight="600">Basket</text><text x="599" y="276">grab, lift, drop</text>
+</g></svg>
+        </div>
+        <figcaption>How Akhtabot works, drawn for this portfolio.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">Akhtabot: A Soft Robotic Arm</h2>
+        <p class="course">Build-it hackathon · AUB Robotics Club and MSFEA · 2nd place of about 60 · 2026</p>
+        <p>In 42 hours, Karl Saliba and I, a team of two among teams of four, built Akhtabot, a continuum robotic arm inspired by the SpiRobs research paper. Instead of a rigid gripper that clamps, the arm curls around an object, which makes it gentle enough for fragile produce such as berries in a vertical farm, and cheap to make.</p>
+        <ul>
+          <li>The arm is 3D-printed in flexible TPU and bent by stepper motors that tension and release cables.</li>
+          <li>A custom linear actuator system gives it three degrees of freedom.</li>
+          <li>A live camera feed with computer vision spots ripe berries and starts an automatic grab, lift and drop into a basket.</li>
+        </ul>
+        <ul class="tags"><li>Soft robotics</li><li>3D printing (TPU)</li><li>Stepper motors</li><li>Computer vision</li><li>Rapid prototyping</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">Challenges and growth.</span> With two people and 42 hours, we could not build everything properly, so we decided early what had to work for the demo (the curl and the grab) and kept everything else simple.</p>
+            <p><span class="prompt">Impact and takeaways.</span> Reading a research paper and turning it into a working prototype in two days showed me how fast an idea can be tested when the team commits to one clear goal.</p>
           </div>
         </details>
       </div>
@@ -321,24 +551,34 @@
     <h2 class="head">More Projects</h2>
     <div class="cards">
       <div class="card">
-        <h3>EEG-EMG knee exoskeleton</h3>
-        <p class="when">Independent · September 2025 to now</p>
-        <p>A brain-computer interface that fuses brain (EEG) and muscle (EMG) signals to detect movement intent for an assistive knee brace: EEGNet in PyTorch at 76.2 % accuracy, a 3-muscle EMG pipeline at 42 ms latency, and FEA of the brace.</p>
-      </div>
-      <div class="card">
         <h3>Conveyor safety vision, Tadweer Group</h3>
         <p class="when">Independent · with Tadweer Group, Abu Dhabi · 2026</p>
         <p>A YOLOv8 model that spots rebar, metal, wood, plastic and wire on a conveyor feeding a crusher at a construction-waste recycling plant: 95 to 99 % mAP@50 on 8,000+ images merged from six datasets.</p>
       </div>
       <div class="card">
-        <h3>PowerStep energy harvesting</h3>
-        <p class="when">MSFEA · June to October 2025</p>
-        <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with FEA, and MATLAB/Simulink energy analysis against a 75 % efficiency target.</p>
+        <h3>EduSustain, Beirut 2030</h3>
+        <p class="when">Team project · September to November 2025 · Best Interdisciplinary Team Award</p>
+        <p>A bilingual (Arabic and English) app prototype that teaches the UN Sustainable Development Goals to children aged 9 to 13 through stories, short lessons and streaks, designed to work offline, with a feasibility study for schools. It won the Best Interdisciplinary Team Award at AUB's STEM for Sustainability Challenge.</p>
       </div>
       <div class="card">
-        <h3>Earlier course projects</h3>
-        <p class="when">AUB Mechanical Engineering · 2024 to 2025</p>
-        <p>An RC racing boat (CFD hull optimisation, fibreglass layup), a stair-climbing robot (Arduino, 3D-printed tri-wheel) and an automated irrigation system (LabVIEW closed-loop control).</p>
+        <h3>PowerStep energy harvesting</h3>
+        <p class="when">MSFEA · June to October 2025</p>
+        <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with CAD and FEA under walking loads, MATLAB/Simulink energy analysis against a 75 % capture benchmark, and a cost and payback study of the busiest spots on campus.</p>
+      </div>
+      <div class="card">
+        <h3>RC racing boat</h3>
+        <p class="when">MECH 421 · Dr. Rami Fayad</p>
+        <p>A competition RC boat taken from concept to open water: CFD of the hull in Ansys, a fibreglass hull with PLA parts, and electronic steering.</p>
+      </div>
+      <div class="card">
+        <h3>Stair-climbing robot</h3>
+        <p class="when">MECH 332</p>
+        <p>An Arduino-controlled robot that carries tools up stairs on curved-spoke tri-wheels, with kinematic analysis, FEA and 3D-printed parts.</p>
+      </div>
+      <div class="card">
+        <h3>Automated irrigation</h3>
+        <p class="when">MECH 430</p>
+        <p>A sensor-based irrigation system: LabVIEW control on NI myDAQ hardware that runs the pump from soil and weather readings, with manual override and alerts.</p>
       </div>
     </div>
     <div class="pager"><a href="experiences.html">← Experiences/Co-curriculars</a><a href="fyp-highlights.html">FYP Highlights →</a></div>

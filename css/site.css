@@ -183,3 +183,4 @@ footer.site .note{font-size:12.5px;color:var(--mute);margin-top:20px;text-align:
 .svgbox svg{display:block;min-width:640px;width:100%;height:auto}
 .svgbox text{fill:#1f2328;font-family:Roboto,"Segoe UI",sans-serif}
 .feature .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svgbox.fit svg{min-width:0}
