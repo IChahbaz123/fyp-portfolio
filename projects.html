@@ -61,7 +61,7 @@
         <h2 class="ptitle">Microchannel Cold Plates for AI Chips</h2>
         <p class="course">MECH 501 · Final Year Project (Group 16) · 2026 to 2027</p>
         <p>AI data centres spend 25 to 40 % of their power on cooling, and the heat leaves too cool to reuse. Our team is designing the liquid cold plate that sits on an NVIDIA V100 GPU so it can run on warm water (45 to 70 °C), keep the GPU under 105 °C and its memory under 95 °C at the lowest pumping power, and send hot enough water to a direct air capture unit that uses the heat to release captured CO<sub>2</sub>.</p>
-        <p>Advisor: Dr. Issam Lakkis (AUB) · Collaborator: Prof. Omar Knio (KAUST) · Team: Afif El Bsat, Cyrine Jaber, Ibrahim Chahbaz, Serge Haddad.</p>
+        <p>Advisor: Dr. Issam Lakkis (AUB) · Collaborator: Prof. Omar Knio (KAUST) · Team: Ibrahim Chahbaz, Afif El Bsat, Cyrine Jaber, Serge Haddad.</p>
         <p class="short">The model at the heart of it</p>
         <p>The optimiser needs thousands of plate evaluations that Fluent could never run, so the design loop runs on a reduced-order model. Afif El Bsat, Serge Haddad and I built it first as our MECH 607 (Micro Flows) project with Prof. Lakkis. The plate is cut into blocks joined by conduction, convection and caloric resistances, and the water is marched down each channel. I built the GPU heat-flux map, the pressure circuit of each channel and the developing-flow closures for the Nusselt number and friction. Against a 9.5-million-cell Fluent run of a copper plate with 23 channels at 237.8 W, the plain model was 1.3 K hot and 14 % high in pressure drop; adding fin conduction and a wall-viscosity correction brought it to 0.28 K and 2.6 %.</p>
         <div class="docs">
