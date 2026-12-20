@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiences/Co-curriculars | Ibrahim Chahbaz</title>
+<meta name="description" content="Internship, research positions, leadership, volunteering, awards and publications of Ibrahim Chahbaz, with reflections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
+</head>
+<body class="page-orange">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><b>American University of Beirut</b><span>Maroun Semaan Faculty of Engineering &amp; Architecture</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experiences.html" aria-current="page">Experiences/Co-curriculars</a>
+      <a href="projects.html">Projects</a>
+      <a href="fyp-highlights.html">FYP Highlights</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>Experiences/Co-curriculars</h1>
+    <p class="sub">My internship, research positions, leadership and the moments I am proudest of, each with what it taught me.</p>
+  </div>
+</div>
+
+<section class="band white">
+  <div class="wrap">
+    <p class="intro">This page connects my coursework to work outside the classroom: an industry internship, four research labs, student teams and initiatives. Where the material is not confidential, the reports, slides and code are linked so you can open them.</p>
+
+    <div class="ib" id="internship">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="18" width="56" height="38" rx="5" fill="#111"/><path d="M22 18v-6a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v6" fill="none" stroke="#111" stroke-width="4"/><path d="M4 34h56" stroke="#fff" stroke-width="3"/><rect x="28" y="30" width="8" height="8" rx="1" fill="#fff"/></svg>
+      <div>
+        <h2 class="head">Professional Experience</h2>
+
+        <h3 class="sub-head">Internship · Summer 2026</h3>
+        <p class="role"><b>Clenergy MENA</b> · Data and AI intern, solar plant monitoring</p>
+        <p class="when">15 July to 15 September 2026 · remote from Beirut · supervised by Eng. Mohamed Abdelwarith Said, Technical Director · with co-intern Ruba Zeineddine</p>
+        <p>For nine weeks I worked with a renewable energy company on one question: is each solar plant producing what it should, and if not, how soon can we tell? I cleaned and reconciled the production data of three commercial PV plants, computed the sunlight reaching the tilted panels from satellite weather data with pvlib, built a physics-based expected-output model, and used it for two levels of fault alarm and a 7-day production forecast. Deliverables were a cleaned dataset with exploratory analysis, fault detection models, a monitoring dashboard, a final presentation and a final report.</p>
+        <div class="facts">
+          <div class="fact"><b>883</b><span>plant-days of data cleaned and checked</span></div>
+          <div class="fact"><b>20 / 20</b><span>months matched the plant portal within 0.5 kWh</span></div>
+          <div class="fact"><b>2 levels</b><span>of alarm, at 90 % and 80 % of expected output</span></div>
+          <div class="fact"><b>7 days</b><span>production forecast from weather forecasts</span></div>
+        </div>
+        <div class="svgbox">
+<svg viewBox="0 0 980 200" role="img" aria-label="Internship pipeline: raw plant exports and satellite weather feed cleaning, irradiance and KPIs, an expected-output model, then alarms and forecasts">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>
+<g font-size="13">
+<rect x="10" y="20" width="170" height="70" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="48" font-weight="600">Plant exports</text><text x="24" y="70">inverter energy files</text>
+<rect x="10" y="110" width="170" height="70" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="138" font-weight="600">Weather</text><text x="24" y="160">NASA POWER, Open-Meteo</text>
+<rect x="215" y="60" width="170" height="80" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="229" y="88" font-weight="600">Clean + reconcile</text><text x="229" y="108">parsers, meter differencing,</text><text x="229" y="126">check vs portal totals</text>
+<rect x="420" y="60" width="170" height="80" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="434" y="88" font-weight="600">Irradiance + KPIs</text><text x="434" y="108">pvlib plane-of-array,</text><text x="434" y="126">PR, yield, cell temp</text>
+<rect x="625" y="60" width="150" height="80" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="639" y="88" font-weight="600">Expected output</text><text x="639" y="108">physics-based</text><text x="639" y="126">baseline model</text>
+<rect x="810" y="20" width="160" height="70" rx="12" fill="var(--soft)" stroke="var(--heat)" stroke-width="1.5"/><text x="824" y="48" font-weight="600">Alarms</text><text x="824" y="70">below 90% and 80%</text>
+<rect x="810" y="110" width="160" height="70" rx="12" fill="var(--soft)" stroke="var(--heat)" stroke-width="1.5"/><text x="824" y="138" font-weight="600">Forecast</text><text x="824" y="160">1 to 7 days ahead</text>
+<line x1="180" y1="55" x2="213" y2="88" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="180" y1="145" x2="213" y2="112" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="385" y1="100" x2="418" y2="100" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="590" y1="100" x2="623" y2="100" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="775" y1="88" x2="808" y2="58" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="775" y1="112" x2="808" y2="142" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar2)"/>
+</g></svg>
+        </div>
+        <p class="muted" style="font-size:14px">Pipeline diagram drawn for this portfolio. The reports and code belong to Clenergy and contain client data, so they are not published here; plant names and locations stay with the company.</p>
+
+        <h3 class="sub-head">Research Intern · 2025</h3>
+        <p class="role"><b>Innovating Green Technology (IGT)</b> · Digital twin systems</p>
+        <p class="when">August to December 2025</p>
+        <p>Architected a digital twin of an off-grid solar microgrid serving more than 80 users (15.7 MWh per year), added LSTM and Transformer forecasting models, and built a scenario-testing framework with resilience indicators.</p>
+
+        <h3 class="sub-head">Research Assistant · 2025 to now</h3>
+        <p class="role"><b>Four research labs at AUB</b></p>
+        <ul>
+          <li><b>Dr. Issam Lakkis</b> (January 2026 to now): passive, buoyancy-driven ventilation of urban street canyons with selective facade coatings, simulated in Ansys Fluent on the Octopus cluster. <a href="projects.html#canyon">See the project</a>.</li>
+          <li><b>Dr. Hiam Khoury</b> (September 2025 to now): a two-layer safety system for human-robot collaboration in 3D concrete printing, presented at EC3 2026. <a href="projects.html#hrc">See the project</a>.</li>
+          <li><b>Dr. Bilal Kaddouh</b> (2026 to now): a vision-language agent for a sub-100 g indoor drone, and the Vertically Integrated Projects (VIP) team on UAVs for wildfire response. <a href="projects.html#drone">See the projects</a>.</li>
+          <li><b>Dr. Dany Abou Jaoude</b> (January to May 2025): a 10-node Raspberry Pi acoustic sensing network (BirdNET-Pi) for bird biodiversity monitoring, with a digital twin to simulate sensor coverage.</li>
+        </ul>
+
+        <div class="reflection">
+          <h3>Reflection: what nine weeks of real data taught me</h3>
+          <p><span class="prompt">Theory meets practice.</span> The internship felt like an applied version of two of my courses at once. The expected-output model is an energy balance with a temperature correction, the same reasoning as in heat transfer and Design of Thermal Systems. Choosing the alarm thresholds was a trade between false alarms and missed faults, which is the type I and type II error trade-off from my statistics courses, except that here each error had a cost for the client.</p>
+          <p><span class="prompt">My contribution.</span> I owned the data side: header-driven parsers for files in different formats, converting cumulative meter readings into daily values, and reconciling our totals with the plant portal before any modelling. The reconciliation took longer than any model, and it is the reason the models were worth anything.</p>
+          <p><span class="prompt">Challenges.</span> Early on we found gaps in the client's data. Instead of quietly working around them, we wrote a short data-gap report so the company could fill them. Working remotely, short weekly updates and written records of what we needed kept the project moving across two countries.</p>
+          <p><span class="prompt">Growth and impact.</span> I learned that a physical baseline beats a clever model you cannot explain: an operator can act on "this plant is at 78 % of expected today". The same pipeline thinking (ingest, reconcile, model, alarm) now shapes how I handle the 404 CFD results in my final year project, and it confirmed that I want a career where engineering physics and data meet.</p>
+          <p class="wc">About 290 words.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="band">
+  <div class="wrap">
+    <div class="ib">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="14" r="7" fill="#111"/><circle cx="46" cy="14" r="7" fill="#111"/><circle cx="32" cy="10" r="8" fill="#111"/><path d="M8 58V30a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v28zM36 58V30a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v28z" fill="#111"/><path d="M22 60V26a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v34z" fill="#111" stroke="#fafafa" stroke-width="2"/></svg>
+      <div>
+        <h2 class="head">Volunteering and Leadership</h2>
+
+        <h3 class="sub-head">CREATE: VAULT and ARK · 2026</h3>
+        <p class="role">Co-lead of a student initiative at MSFEA</p>
+        <p>VAULT is a digital archive and component library of past final year projects and lab equipment; ARK is a student makerspace with a tutoring programme. The work has meant meetings with the Dean's office and reaching out to faculty for spare components.</p>
+
+        <h3 class="sub-head">Beirut 2030 · September 2025 to now</h3>
+        <p class="role">Education Program Developer, later Director of the Beirut 2030 Club</p>
+        <p>Selected as one of seven students for an AUB initiative on the UN Sustainable Development Goals. I co-designed a 10-week curriculum and facilitated workshops for more than 300 students. Our team won the Best Interdisciplinary Team Award (EduSustain).</p>
+
+        <h3 class="sub-head">LAAS VTOL Technical Team · September 2025 to now</h3>
+        <p class="role">Flight controls and structures, Lebanese Aerospace and Automotive Society</p>
+        <p>Led the controls team in flight-testing and simulating a custom fixed-wing VTOL airframe through a PX4 SITL pipeline (Gazebo, QGroundControl, MAVLink), and ran static FEA on composite parts against CS-23 / FAR Part 23 load cases.</p>
+
+        <h3 class="sub-head">SAE Supermileage, Shell Eco-marathon · January to June 2025</h3>
+        <p class="role">Steering and chassis</p>
+        <p>Helped revive AUB's ultra-efficient vehicle: compared Ackermann linkage and cable-pull steering on weight, packaging and kinematics, and ran FEA on steering parts for the carbon-fibre chassis.</p>
+
+        <h3 class="sub-head">Student clubs</h3>
+        <p>Technical subcabinet of the AUB Robotics Club and operations subcabinet of ASME at AUB.</p>
+
+        <div class="reflection">
+          <h3>Reflection: leading without authority</h3>
+          <p><span class="prompt">Theory meets practice.</span> On the VTOL team, the controller tuning and stability ideas from Control Systems stopped being exam topics: in PX4 simulation a poorly tuned hover-to-cruise transition shows up immediately, long before anything is risked in the air. The FEA on composite parts used the same load cases and safety factors I had met in design courses, now with certification standards attached.</p>
+          <p><span class="prompt">My contribution and learning.</span> In CREATE and Beirut 2030 nobody reports to me. To move an idea forward I had to pitch it to people with the power to say no, from the Dean's office to faculty who own the lab equipment. I learned to arrive with a short plan, a clear ask and a reason it helps them, not only us.</p>
+          <p><span class="prompt">Challenges.</span> Student teams lose momentum when exams start, and everyone on them is also carrying a full course load. Keeping each person's piece small and clearly owned, and writing decisions down, mattered more than any single meeting.</p>
+          <p><span class="prompt">Growth and broader impact.</span> Teaching 300 students about sustainability made me explain engineering ideas without jargon, a skill I now use on every slide I make. CREATE taught me to design for the students who come after us: a final year project that is archived properly is a starting point for the next team, not a forgotten folder.</p>
+          <p class="wc">About 280 words.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="band white">
+  <div class="wrap">
+    <div class="icon-grid three">
+      <div class="ib solo">
+        <div>
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="24" r="16" fill="none" stroke="#111" stroke-width="3"/><circle cx="32" cy="24" r="11" fill="none" stroke="#111" stroke-width="2"/><path d="m32 16 2.4 5 5.4.6-4 3.7 1 5.3-4.8-2.7-4.8 2.7 1-5.3-4-3.7 5.4-.6z" fill="#111"/><path d="M22 37 16 58l8-4 4 7 4-14M42 37l6 21-8-4-4 7-4-14" fill="none" stroke="#111" stroke-width="3"/></svg>
+          <h2 class="head">Awards</h2>
+          <h3 class="sub-head">Dean's Honor List</h3>
+          <p>Faculty of Engineering and Architecture, AUB.</p>
+          <h3 class="sub-head">Best Interdisciplinary Team</h3>
+          <p>EduSustain, with the Beirut 2030 team.</p>
+        </div>
+      </div>
+      <div class="ib solo">
+        <div>
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="22" y="30" width="20" height="30" fill="#111"/><rect x="4" y="40" width="18" height="20" fill="#111"/><rect x="42" y="44" width="18" height="16" fill="#111"/><path d="m32 4 3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.5-6.2 3.5 1.4-7L22 11.3l7-.8z" fill="#111"/><circle cx="13" cy="33" r="3" fill="#111"/><circle cx="51" cy="37" r="3" fill="#111"/></svg>
+          <h2 class="head">Competitions</h2>
+          <h3 class="sub-head">Shell Eco-marathon · 2025</h3>
+          <p>AUB SAE Supermileage team: steering design for an ultra-efficient vehicle.</p>
+          <h3 class="sub-head">EduSustain · 2025 to 2026</h3>
+          <p>Interdisciplinary sustainability challenge with Beirut 2030, won Best Interdisciplinary Team.</p>
+        </div>
+      </div>
+      <div class="ib solo">
+        <div>
+          <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="6" y="6" width="52" height="30" rx="2" fill="none" stroke="#111" stroke-width="3"/><path d="M14 28l8-8 6 5 10-11 10 8" fill="none" stroke="#111" stroke-width="3"/><circle cx="14" cy="48" r="5" fill="#111"/><circle cx="32" cy="48" r="5" fill="#111"/><circle cx="50" cy="48" r="5" fill="#111"/><path d="M6 62c0-5 4-8 8-8s8 3 8 8M24 62c0-5 4-8 8-8s8 3 8 8M42 62c0-5 4-8 8-8s8 3 8 8" fill="#111"/></svg>
+          <h2 class="head">Workshops</h2>
+          <h3 class="sub-head">EC3 2026, Corfu · July 2026</h3>
+          <p>Presented our paper at the European Conference on Computing in Construction.</p>
+          <h3 class="sub-head">MSFEA communication workshops · Fall 2026</h3>
+          <p>FYP reporting, presentation and digital portfolio workshops (MECH 501), with feedback from MSFEA CREATES.</p>
+          <h3 class="sub-head">Beirut 2030 · 2025 to 2026</h3>
+          <p>Facilitated sustainability workshops for more than 300 students.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="head">Publications, Ventures and Other Highlights</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Conference paper, EC3 2026</h3>
+        <p class="when">Publication · Corfu, Greece · July 2026</p>
+        <p>Chahbaz, I. and Khoury, H. "A Three-Layer Taxonomy and Predictive Digital Twin for Role-Aware Human-Robot Collaboration in 3D Concrete Printing", paper 473, European Conference on Computing in Construction. <a href="projects.html#hrc">Project details</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Two papers in the pipeline</h3>
+        <p class="when">Submitted and in preparation</p>
+        <p>"PRISM: Psychophysiological and Spatial Inference for Safe Human-Robot Collaboration in 3D Concrete Printing" (with Dr. Khoury), submitted to ICCBEI 2027. A paper on solar-driven ventilation of urban canyons (with Dr. Lakkis), in preparation.</p>
+      </div>
+      <div class="card">
+        <h3>Cashless QR vending venture</h3>
+        <p class="when">Founder and technical lead · 2026</p>
+        <p>With a business partner, a payment add-on that lets existing vending machines accept local QR wallets, plus a web platform for operators. Our first operator meeting showed stocking is planned by gut feeling, which pointed us to a sales-prediction feature.</p>
+      </div>
+      <div class="card">
+        <h3>Lab inventory website</h3>
+        <p class="when">Tool built · 2026</p>
+        <p>An inventory website I built for Dr. Wael Itani's lab and host on GitHub Pages. <a href="https://chahbazadam-coder.github.io/WAEL-LAB/inventory.html" target="_blank" rel="noopener">Open the live site</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Steam pumpjack teardown</h3>
+        <p class="when">Reverse engineering · June 2026</p>
+        <p>A full reverse-engineering report on a Wilesco D11 steam engine driving a model pumpjack, in Dr. Wael Itani's lab. Taking a real machine apart explains design intent faster than any lecture.</p>
+      </div>
+    </div>
+    <div class="pager"><a href="index.html">← Home</a><a href="projects.html">Projects →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5" fill="none" stroke="#111" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="#111" stroke-width="1.8"/></svg><a href="mailto:imc08@mail.aub.edu">imc08@mail.aub.edu</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="#111"/><path d="M7 10v7M7 7v.5M11 17v-7M11 13c0-2 1.5-3 3-3s3 1 3 3v4" stroke="#fff" stroke-width="2"/></svg><a href="https://www.linkedin.com/in/ibrahim-chahbaz-ab2502394" target="_blank" rel="noopener">linkedin.com/in/ibrahim-chahbaz</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/chahbazadam-coder" target="_blank" rel="noopener">github.com/chahbazadam-coder</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span>Beirut, Lebanon</span></div>
+    </div>
+    <p class="note">Ibrahim Chahbaz · MSFEA Final Year Project Digital Portfolio · American University of Beirut · December 2026</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

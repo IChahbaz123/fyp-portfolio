@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Ibrahim Chahbaz</title>
+<meta name="description" content="Course and research projects of Ibrahim Chahbaz: microchannel cold plates, a 3D-scanning rig for prosthetics, a ball-and-beam controller, urban canyon CFD, construction robot safety and UAVs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><b>American University of Beirut</b><span>Maroun Semaan Faculty of Engineering &amp; Architecture</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experiences.html">Experiences/Co-curriculars</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="fyp-highlights.html">FYP Highlights</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="sub">Four course projects from this semester and four research projects, each with its evidence and a reflection. Open "Reflection" on any project to read what it taught me.</p>
+    <ul class="jump">
+      <li><a href="#fyp">Final year project</a></li>
+      <li><a href="#orbitscan">OrbitScan</a></li>
+      <li><a href="#ballbeam">Ball and beam</a></li>
+      <li><a href="#rom">Cold plate ROM</a></li>
+      <li><a href="#canyon">Urban canyon</a></li>
+      <li><a href="#hrc">Robot safety</a></li>
+      <li><a href="#drone">AI micro drone</a></li>
+      <li><a href="#uav">Firefighting UAV</a></li>
+      <li><a href="#more">More</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- 1. FYP -->
+<article class="project" id="fyp">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <figure><img src="img/fyp-heatmap.jpg" alt="Heat-flux maps of the NVIDIA V100 GPU and its four HBM memory stacks for a compute-heavy and a memory-heavy workload" loading="lazy"><figcaption>The non-uniform heat-flux map of the V100 GPU that drives the whole design, built from AccelWattch power simulations.</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="ptitle">Microchannel Cold Plates for AI Chips</h2>
+        <p class="course">MECH 501 · Final Year Project (Group 16) · 2026 to 2027</p>
+        <p>AI data centres spend 25 to 40 % of their power on cooling, and the heat leaves too cool to reuse. Our team is designing the liquid cold plate that sits on an NVIDIA V100 GPU so it can run on warm water (45 to 70 °C), keep the GPU under 105 °C and its memory under 95 °C at the lowest pumping power, and send hot enough water to a direct air capture unit that uses the heat to release captured CO<sub>2</sub>.</p>
+        <p>Advisor: Dr. Issam Lakkis (AUB) · Collaborator: Prof. Omar Knio (KAUST) · Team: Afif El Bsat, Cyrine Jaber, Ibrahim Chahbaz, Serge Haddad.</p>
+        <div class="docs">
+          <a class="btn" href="fyp-highlights.html">FYP journey and reflection</a>
+          <a class="btn ghost" href="docs/fyp-fall-presentation.pdf" target="_blank" rel="noopener">Fall presentation (PDF)</a>
+          <a class="btn ghost" href="docs/fyp-project-agreement-pdaf.pdf" target="_blank" rel="noopener">Project agreement (PDF)</a>
+        </div>
+        <ul class="tags"><li>Ansys Fluent</li><li>MATLAB ROM</li><li>HPC</li><li>Correlation fitting</li><li>NSGA-II</li></ul>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 2. OrbitScan -->
+<article class="project" id="orbitscan">
+  <div class="wrap">
+    <div class="prow flip">
+      <div class="media">
+        <figure><img src="img/orbit-rig.jpg" alt="The OrbitScan rig: a turntable holding a finger cast, a motorised tilt arm carrying a phone, and a red LED ring light" loading="lazy"><figcaption>The working prototype: the cast turns on the turntable while the arm moves the phone around it under the LED ring.</figcaption></figure>
+        <div class="thumbs">
+          <figure><img src="img/orbit-rig-blue.jpg" alt="Top view of the rig with the LED ring lit in blue" loading="lazy"></figure>
+          <figure><img src="img/orbit-led-holder.jpg" alt="Drawing of the LED ring holder version 2 compared with the original" loading="lazy"></figure>
+        </div>
+        <figcaption>Left: the rig with the ring light in blue. Right: the LED ring holder I redesigned for the 90 mm ring the team could buy.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">OrbitScan</h2>
+        <p class="course">MECH 525 · Product Design and Development (Team 2) · Fall 2026</p>
+        <p>A silicone finger prosthesis stays on by suction alone, so its fit has to be right to a fraction of a millimetre, and today every step from cast to prosthesis is done by hand. Digital workflows need a precise scanner (thousands of dollars) or a modelling specialist, which most small clinics in Lebanon cannot afford.</p>
+        <p>OrbitScan is a low-cost motorised photogrammetry rig: a turntable rotates the plaster cast while a tilt arm carries the clinic's own phone around it at a fixed 180 mm, under an LED ring, and software reconstructs a scaled 3D model. Design targets: 0.10 mm mean error, 98 % coverage, under 30 minutes per cast and under $400 of hardware.</p>
+        <p class="short">My part</p>
+        <ul>
+          <li>FEA of the 3D-printed arm in Ansys (static, modal and fatigue), checked by hand: sag 0.65 mm (hand calculation within 4 %), first mode 20 Hz, PLA chosen over PETG.</li>
+          <li>The design standards chapter (ISO 12836, VDI/VDE 2634, ISO 12100 and 13854 pinch gaps, IEC 62471 light safety).</li>
+          <li>Fixes during the build: LED ring holder v2, a turntable housing that could actually be assembled, and 124-tooth pulleys so the belts we could buy locally would fit.</li>
+          <li>The motor and LED control reference (ESP32, two DRV8825 drivers, NEMA-17 motors, WS2812 ring).</li>
+        </ul>
+        <ul class="tags"><li>SOLIDWORKS</li><li>Ansys FEA</li><li>3D printing</li><li>ESP32</li><li>Photogrammetry</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> We began from a clinic problem, not a technology: the fit of a finger prosthesis decides whether patients keep wearing it.</p>
+            <p><span class="prompt">My learning journey.</span> FEA was only half the job. Checking it against a cantilever hand calculation and a mesh study is what made me trust 0.65 mm, and the modal result set a real rule for the firmware: keep the motor step rate away from the 108 to 116 Hz arm modes.</p>
+            <p><span class="prompt">Challenges and growth.</span> The build exposed what the CAD hid: a bearing seat that could not be assembled, 350 mm belts that were out of stock, a holder sized for a ring we did not have. Each fix was small, but together they taught me to design around what can be bought and printed this week.</p>
+            <p><span class="prompt">Impact and next steps.</span> The rig runs, but the accuracy targets are not measured yet. Next is scanning a reference cast and comparing it to a known geometry, which is exactly what the standards chapter says we must do before claiming medical-grade scans.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 3. Ball and beam -->
+<article class="project" id="ballbeam">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <figure><img src="img/bb-setup.jpg" alt="The ball-and-beam setup: an acrylic V-groove beam on a centre pivot, tilted by a servo, with an infrared sensor at one end" loading="lazy"><figcaption>The final setup: acrylic V-groove beam, servo and link under the beam, infrared distance sensor at one end, Arduino Mega.</figcaption></figure>
+        <figure><img src="img/bb-results.jpg" alt="Ball position and servo command for six release runs with the PD and lag-lead controllers" loading="lazy"><figcaption>Six release runs on the hardware, compared with the simulation. Dashed lines: the ±3 cm tolerance.</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="ptitle">Balancing a Ball on a Beam</h2>
+        <p class="course">MECH 436 · Control Systems (team of three) · Fall 2026</p>
+        <p>The task: bring a ball back to the centre of a beam and keep it there, settling in under 3 s with under 5 % overshoot, using two controllers designed by a systematic method. With Dimitry Sallit and Tala Rajab, we designed and laser-cut the beam, modelled the ball, lever and servo, identified the real gain from tilt tests, designed a PD and a lag-lead controller by root locus, and ran them on the Arduino from Simulink.</p>
+        <div class="facts">
+          <div class="fact"><b>0.8 to 1.4 s</b><span>lag-lead settling inside ±3 cm, all 3 runs</span></div>
+          <div class="fact"><b>≤ 2.1 %</b><span>overshoot in all 6 hardware runs</span></div>
+          <div class="fact"><b>1.44 s</b><span>PD settling time in simulation</span></div>
+          <div class="fact"><b>3.4° to 10°</b><span>tilt needed to start a resting ball</span></div>
+        </div>
+        <div class="docs">
+          <a class="btn" href="docs/mech436-ball-and-beam-report.pdf" target="_blank" rel="noopener">Final report (PDF, 40 pages)</a>
+          <a class="btn ghost" href="docs/mech436-ball-and-beam-slides.pdf" target="_blank" rel="noopener">Presentation (PDF)</a>
+        </div>
+        <ul class="tags"><li>Root locus</li><li>System identification</li><li>MATLAB and Simulink</li><li>Arduino</li><li>Laser cutting</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> On paper this is a textbook plant with two poles at the origin. On the bench it was a real ball in a taped groove.</p>
+            <p><span class="prompt">My learning journey.</span> For the first second the hardware followed our simulation closely, which showed the model and the identified gain were right. After that the real ball slowed 2 to 4 cm before the centre and stopped, something our friction-free model could not show.</p>
+            <p><span class="prompt">Challenges and growth.</span> Instead of tuning until it looked good, we measured: a resting ball needed 3.4° to over 10° of tilt to start, while the controllers only give about 2° near the centre. That single test explained the behaviour, and it also explained why adding an integral term made things worse, not better.</p>
+            <p><span class="prompt">Impact and next steps.</span> I now report where a controller meets the specification and where it does not, with the reason. Next time I would model static friction from the start and test the groove surface, our most likely cause.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 4. MECH 607 ROM -->
+<article class="project" id="rom">
+  <div class="wrap">
+    <div class="prow flip">
+      <div class="media">
+        <figure><img src="img/m607-heatflux.jpg" alt="Slide: heat flux per streaming multiprocessor on the V100 for compute-heavy workloads" loading="lazy"><figcaption>My slides: heat flux per streaming multiprocessor, from AccelWattch runs of two tensor-core workloads.</figcaption></figure>
+        <figure><img src="img/m607-results.jpg" alt="Slide: results of the reduced-order model against Fluent after two adjustments" loading="lazy"><figcaption>After two physical corrections, the model is within 0.28 K of Fluent at the hot spot.</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="ptitle">A Reduced-Order Model of a Cold Plate</h2>
+        <p class="course">MECH 607 · Micro Flows Fundamentals and Applications · Fall 2026</p>
+        <p>A course project with Afif El Bsat and Serge Haddad, taught by Prof. Issam Lakkis: can a fast block model of a straight microchannel cold plate capture the hot spots of a GPU under a non-uniform heat map, even though the classic correlations assume uniform heating?</p>
+        <p>The plate is cut into blocks, each with one solid temperature, joined by conduction, convection and caloric resistances and solved as one sparse system while the water is marched down each channel. I built the GPU heat-flux map, the pressure circuit of each channel and the developing-flow closures for the Nusselt number and friction. Against a 9.5-million-cell Fluent run of a copper plate with 23 channels at 237.8 W, the plain model was 1.3 K hot and 14 % high in pressure drop; adding fin conduction and a wall-viscosity correction brought it to 0.28 K and 2.6 %.</p>
+        <div class="docs">
+          <a class="btn" href="docs/mech607-straight-channel-rom-slides.pdf" target="_blank" rel="noopener">Project slides (PDF, 26 slides)</a>
+        </div>
+        <ul class="tags"><li>Conjugate heat transfer</li><li>Developing flow</li><li>MATLAB</li><li>AccelWattch</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> Uniform-flux correlations only tell you the outlet temperature. A real GPU has hot cores next to cooler memory, so every block needs its own wall temperature.</p>
+            <p><span class="prompt">My learning journey.</span> I learned how much physics sits inside one closure: where the flow is still developing, which of three Nusselt regions a block is in, and how viscosity changes by almost half between 40 and 80 °C.</p>
+            <p><span class="prompt">Challenges and growth.</span> Our first comparison with Fluent was off. Rather than add a fudge factor, we asked which physics was missing, found two (heat spreading through the fins and thinner water at the hot wall), and each correction had a clear reason.</p>
+            <p><span class="prompt">Impact and next steps.</span> This model is now the engine of our FYP optimiser, which needs thousands of evaluations that Fluent could never run. Next it is extended to wavy channels with the correlation our team fitted from CFD.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 5. Urban canyon -->
+<article class="project" id="canyon">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <figure><img src="img/canyon-velocity.jpg" alt="CFD velocity field in a street canyon: a rising plume of air pulled out by the heated facade" loading="lazy"><figcaption>Velocity field: the sun-heated facade pulls a rising plume of air out of the canyon.</figcaption></figure>
+        <div class="thumbs">
+          <figure><img src="img/canyon-temperature.jpg" alt="CFD temperature field in the street canyon" loading="lazy"></figure>
+          <figure><img src="img/canyon-radiation.jpg" alt="Incident solar radiation on the canyon facades" loading="lazy"></figure>
+        </div>
+        <figcaption>Temperature field (left) and incident solar radiation on the facades (right).</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">Cooling Streets with Sunlight</h2>
+        <p class="course">Research · Dr. Issam Lakkis · January 2026 to now</p>
+        <p>Streets between tall buildings trap hot, still air. The idea we are testing is to make one facade absorb sunlight on purpose (with selective coatings) and keep the other cool (with reflective coatings), so the temperature difference drives air out of the canyon without fans, even on days with no wind.</p>
+        <p>I built the Ansys Fluent model with solar radiation and ran it on the AUB Octopus HPC cluster, compared five facade strategies, chose the best one and swept wind speeds of 0, 1, 3 and 5 m/s to see how the air changes per hour respond. The work is being prepared as a paper for Urban Transitions 2026.</p>
+        <p class="muted" style="font-size:14px">The full report is unpublished work for a paper, so only figures are shown here.</p>
+        <ul class="tags"><li>Ansys Fluent</li><li>Solar radiation</li><li>Natural convection</li><li>HPC</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> Mediterranean cities like Beirut get hotter every summer, and mechanical cooling makes the street hotter still. I wanted a passive answer.</p>
+            <p><span class="prompt">My learning journey.</span> Buoyant flow is unsteady, and a steady laminar run can look converged while hiding what really happens. I learned to screen ideas with cheap runs and confirm the winner with fully converged transient turbulent runs.</p>
+            <p><span class="prompt">Challenges and growth.</span> Every boundary condition mattered, from facade emissivity to the outside heat transfer coefficient. A simulation is an experiment: plan it, validate it and question each input.</p>
+            <p><span class="prompt">Impact and next steps.</span> Next are moving the heated patches to maximise ventilation, a mesh independence study, a thermal comfort evaluation and the paper.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 6. HRC safety -->
+<article class="project" id="hrc">
+  <div class="wrap">
+    <div class="prow flip">
+      <div class="media">
+        <div class="svgbox">
+<svg viewBox="0 0 980 250" role="img" aria-label="Two-layer safety system: wearable biosignals estimate worker state, proximity sensors cap speed, both set the printer gantry speed">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker></defs>
+<g font-size="13">
+<text x="10" y="18" font-weight="600" fill="var(--blue)">Layer 1 · worker state</text>
+<rect x="10" y="30" width="200" height="66" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="56" font-weight="600">Wearables</text><text x="24" y="78">ECG, HRV, EDA, BVP</text>
+<rect x="245" y="30" width="370" height="66" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="259" y="56" font-weight="600">State classifiers (F1 score)</text><text x="259" y="78">stress 0.96 · cognitive load 0.92 · fatigue 0.71 · fear 0.70</text>
+<rect x="650" y="30" width="150" height="66" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="664" y="56" font-weight="600">Risk level</text><text x="664" y="78">physical + cognitive</text>
+<text x="10" y="128" font-weight="600" fill="var(--blue)">Layer 2 · proximity</text>
+<rect x="10" y="140" width="200" height="66" rx="12" fill="var(--soft)" stroke="var(--line)"/><text x="24" y="166" font-weight="600">UWB + LiDAR</text><text x="24" y="188">worker to robot distance</text>
+<rect x="245" y="140" width="370" height="66" rx="12" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/><text x="259" y="166" font-weight="600">Zone logic</text><text x="259" y="188">distance sets a speed cap</text>
+<rect x="830" y="85" width="140" height="70" rx="12" fill="var(--soft)" stroke="var(--heat)" stroke-width="2"/><text x="844" y="114" font-weight="600">Gantry speed</text><text x="844" y="134">3D concrete printer</text>
+<line x1="210" y1="63" x2="243" y2="63" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar3)"/>
+<line x1="615" y1="63" x2="648" y2="63" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar3)"/>
+<line x1="210" y1="173" x2="243" y2="173" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar3)"/>
+<line x1="800" y1="70" x2="828" y2="105" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar3)"/>
+<line x1="615" y1="173" x2="828" y2="135" stroke="var(--mute)" stroke-width="2" marker-end="url(#ar3)"/>
+</g></svg>
+        </div>
+        <figcaption>System diagram redrawn for this portfolio. F1 scores are from our current classifiers.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">Robot Safety in 3D Concrete Printing</h2>
+        <p class="course">Research · Dr. Hiam Khoury · September 2025 to now · EC3 2026</p>
+        <p>Large 3D concrete printers work next to people, and most safety systems only look at distance. Our work adds the worker's state: a stressed or tired worker near the gantry is a different risk from a calm one, and current standards (ISO/ASTM 52939:2023) leave this gap open.</p>
+        <p>The system has two layers. Wearable sensors feed machine-learning models of stress, cognitive load, fatigue and fear; UWB and LiDAR measure distance. Together they set the printer's speed. A supervisory controller was validated across 50 simulation scenarios with no critical safety violation. The taxonomy and digital-twin architecture were presented as paper 473 at EC3 2026 in Corfu, and a second paper (PRISM) is submitted to ICCBEI 2027.</p>
+        <ul class="tags"><li>Python</li><li>Machine learning</li><li>Sensor fusion</li><li>Digital twins</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">The starting point.</span> Construction robots are arriving faster than the safety rules for working next to them.</p>
+            <p><span class="prompt">My learning journey.</span> I learned how a research idea becomes a paper strangers can review, and how to defend it in a room of experts from computing and construction, not mechanical engineering.</p>
+            <p><span class="prompt">Challenges and growth.</span> Four psychological states are hard to merge into one decision. We are testing whether stress and fear move together, and whether cognitive load and fatigue do, before grouping them. Check that your categories match the data before you build on them.</p>
+            <p><span class="prompt">Next steps.</span> Moving from simulation to an implementation on a real site, with a digital twin for validation.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 7. Drone -->
+<article class="project" id="drone">
+  <div class="wrap">
+    <div class="prow">
+      <div class="media">
+        <figure><img src="img/drone-sim.jpg" alt="Simulation: outside view of the drone and the drone camera detecting two people" loading="lazy"><figcaption>Simulation: outside view (left) and the drone camera (right) detecting two people.</figcaption></figure>
+        <figure><img src="img/drone-track.jpg" alt="The agent locks onto one person and steers to follow them" loading="lazy"><figcaption>The agent locks onto one person and steers to follow them.</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="ptitle">A Vision-Language Micro Drone</h2>
+        <p class="course">Research · Dr. Bilal Kaddouh · Summer 2026</p>
+        <p>Most indoor drones fly pre-programmed missions. A drone driven by a vision-language model can take an order like "find the person" and work out what to do, but such models usually need a drone of 200 g or more, or a cloud link.</p>
+        <p>My approach splits the work: a small, fast model onboard handles perception and safety, and a larger reasoning model offboard plans over a low-bandwidth text link. I built the agent stack first on a larger simulated drone in PX4 SITL with Gazebo; it flies autonomously in simulation and is about 90 % ready to move to a sub-100 g airframe.</p>
+        <div class="docs"><a class="btn" href="docs/micro-drone-proposal.pdf" target="_blank" rel="noopener">Research proposal (PDF, 5 pages)</a></div>
+        <ul class="tags"><li>PX4 SITL</li><li>Gazebo</li><li>Vision-language models</li><li>Python</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">Challenges and growth.</span> Hardware is slow and expensive to break, so I followed one rule: brain before body. Prove all the software in simulation, then port it to a micro drone that only has to solve the miniaturisation problem.</p>
+            <p><span class="prompt">Impact and takeaways.</span> De-risking the cheap parts first is now how I plan every project, including the FYP, where the reduced-order model is proven before any optimisation.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 8. UAV -->
+<article class="project" id="uav">
+  <div class="wrap">
+    <div class="prow flip">
+      <div class="media">
+        <figure><img src="img/uav-cad.jpg" alt="CAD assembly of the UAV airframe with distances from the centre of gravity to a lift motor" loading="lazy"><figcaption>CAD assembly: distances from the centre of gravity to a lift motor.</figcaption></figure>
+        <figure><img src="img/uav-tail-fea.jpg" alt="FEA of the tail showing stress concentrated mid-span" loading="lazy"><figcaption>FEA of the tail: stress concentrates mid-span, where ribs and spars were added.</figcaption></figure>
+      </div>
+      <div>
+        <h2 class="ptitle">A UAV for Wildfire Response</h2>
+        <p class="course">Vertically Integrated Projects (VIP) · Dr. Bilal Kaddouh · 2026</p>
+        <p>Lebanon loses forest to wildfires every year, and the first 30 to 60 minutes decide how far a fire spreads. Our VIP group works on small electric aircraft that could detect fires and drop water, using a scaled CL-415 water bomber as the reference.</p>
+        <p>I sized a small amphibious water-scooping concept (about 2 m span, 2 to 4 kg of water), adding seaplane hull methods to a standard sizing workflow, and built the full CAD assembly and tail FEA of the team's airframe against FAR Part 23 load cases.</p>
+        <ul class="tags"><li>Aircraft sizing</li><li>SOLIDWORKS</li><li>Ansys FEA</li><li>XFOIL</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">Challenges and growth.</span> A seaplane has to beat the hydrodynamic drag hump at take-off while carrying water, a constraint normal UAV sizing ignores. I also checked the airfoil at the real, low Reynolds number instead of textbook values.</p>
+            <p><span class="prompt">Impact and takeaways.</span> Textbook methods come with assumptions. Find them before you trust the numbers.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- More -->
+<section class="band" id="more">
+  <div class="wrap">
+    <h2 class="head">More Projects</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>EEG-EMG knee exoskeleton</h3>
+        <p class="when">Independent · September 2025 to now</p>
+        <p>A brain-computer interface that fuses brain (EEG) and muscle (EMG) signals to detect movement intent for an assistive knee brace: EEGNet in PyTorch at 76.2 % accuracy, a 3-muscle EMG pipeline at 42 ms latency, and FEA of the brace.</p>
+      </div>
+      <div class="card">
+        <h3>Conveyor safety vision, Tadweer Group</h3>
+        <p class="when">Independent · with Tadweer Group, Abu Dhabi · 2026</p>
+        <p>A YOLOv8 model that spots rebar, metal, wood, plastic and wire on a conveyor feeding a crusher at a construction-waste recycling plant: 95 to 99 % mAP@50 on 8,000+ images merged from six datasets.</p>
+      </div>
+      <div class="card">
+        <h3>PowerStep energy harvesting</h3>
+        <p class="when">MSFEA · June to October 2025</p>
+        <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with FEA, and MATLAB/Simulink energy analysis against a 75 % efficiency target.</p>
+      </div>
+      <div class="card">
+        <h3>Earlier course projects</h3>
+        <p class="when">AUB Mechanical Engineering · 2024 to 2025</p>
+        <p>An RC racing boat (CFD hull optimisation, fibreglass layup), a stair-climbing robot (Arduino, 3D-printed tri-wheel) and an automated irrigation system (LabVIEW closed-loop control).</p>
+      </div>
+    </div>
+    <div class="pager"><a href="experiences.html">← Experiences/Co-curriculars</a><a href="fyp-highlights.html">FYP Highlights →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5" fill="none" stroke="#111" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="#111" stroke-width="1.8"/></svg><a href="mailto:imc08@mail.aub.edu">imc08@mail.aub.edu</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="#111"/><path d="M7 10v7M7 7v.5M11 17v-7M11 13c0-2 1.5-3 3-3s3 1 3 3v4" stroke="#fff" stroke-width="2"/></svg><a href="https://www.linkedin.com/in/ibrahim-chahbaz-ab2502394" target="_blank" rel="noopener">linkedin.com/in/ibrahim-chahbaz</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/chahbazadam-coder" target="_blank" rel="noopener">github.com/chahbazadam-coder</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span>Beirut, Lebanon</span></div>
+    </div>
+    <p class="note">Ibrahim Chahbaz · MSFEA Final Year Project Digital Portfolio · American University of Beirut · December 2026</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

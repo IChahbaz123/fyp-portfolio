@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FYP Highlights | Ibrahim Chahbaz</title>
+<meta name="description" content="Final year project highlights of Ibrahim Chahbaz: microchannel cold plate optimisation for AI data centre cooling, MECH 501, AUB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="index.html"><b>American University of Beirut</b><span>Maroun Semaan Faculty of Engineering &amp; Architecture</span></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="experiences.html">Experiences/Co-curriculars</a>
+      <a href="projects.html">Projects</a>
+      <a href="fyp-highlights.html" aria-current="page">FYP Highlights</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap">
+    <h1>FYP Highlights</h1>
+    <p class="sub">Microchannel cold plate optimisation for AI data centre cooling · MECH 501 and 502 · Group 16</p>
+  </div>
+</div>
+
+<section class="band white">
+  <div class="wrap">
+    <div class="feature">
+      <div>
+        <h2 class="head" style="color:var(--blue)">My Final Year Project Journey</h2>
+        <p class="role">Advisor: Dr. Issam Lakkis (AUB)<br>Collaborator: Prof. Omar Knio (KAUST)</p>
+        <ul class="team" aria-label="Team">
+          <li>Afif El Bsat</li><li>Cyrine Jaber</li><li><b>Ibrahim Chahbaz</b></li><li>Serge Haddad</li>
+        </ul>
+      </div>
+      <div>
+        <p>AI chips have outgrown air cooling, and data centres throw away the heat they remove because it leaves too cool to use. Our project asks whether a better-designed cold plate can run on warm water, keep an NVIDIA V100 GPU and its memory within their limits at the lowest pumping power, and deliver water hot enough to drive direct air capture of CO<sub>2</sub>.</p>
+        <p>This page is my personal space to capture the key moments of the fall semester: what was hardest, what went right, and what changed how I think.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band blue">
+  <div class="wrap">
+    <div class="feature">
+      <figure><img src="img/fyp-loop.jpg" alt="Slide: from the data centre rack loop to the cold plate on the GPU to the channel families" loading="lazy"><figcaption>From the data centre loop to the channel: the three scales of our project (one of my slides from the fall presentation).</figcaption></figure>
+      <div>
+        <h2 class="head">What We Are Building</h2>
+        <p>Five blocks: (1) a fast reduced-order model of the plate for each channel family, (2) CFD to validate it and to fit the heat transfer and friction correlations it needs, (3) a genetic-algorithm optimiser (NSGA-II) that trades GPU and memory temperature against pumping power, (4) a model of the direct air capture unit, and (5) the coupling between plate and capture unit.</p>
+        <p class="short" style="color:#ffd2b5">My role</p>
+        <ul>
+          <li>Built the non-uniform GPU heat map: AccelWattch power simulations of four workloads, per streaming multiprocessor, turned into a 238 W design load over the die and four memory stacks.</li>
+          <li>Ran our team's wavy-channel CFD campaign on the AUB Octopus cluster and helped fit the heat-transfer and friction correlations, now based on 404 CFD results.</li>
+          <li>Built the header (flow distribution) model, and wrote the developing-flow closures and pressure circuit of the reduced-order model.</li>
+          <li>Presented the objectives, the channel designs, the wavy correlations and the next steps at the fall final presentation.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>238 W</b><span>design load on the V100 and 4 HBM stacks</span></div>
+          <div class="fact"><b>404</b><span>CFD results behind the wavy correlation</span></div>
+          <div class="fact"><b>0.28 K</b><span>model vs Fluent at the hot spot</span></div>
+          <div class="fact"><b>2.6 %</b><span>model vs Fluent in pressure drop</span></div>
+        </div>
+        <div class="docs">
+          <a class="btn" href="docs/fyp-fall-presentation.pdf" target="_blank" rel="noopener">Fall final presentation (PDF, 53 slides)</a>
+          <a class="btn" href="docs/fyp-project-agreement-pdaf.pdf" target="_blank" rel="noopener">Project description and agreement (PDF)</a>
+          <a class="btn" href="docs/mech607-straight-channel-rom-slides.pdf" target="_blank" rel="noopener">Reduced-order model slides (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="sep" style="margin:40px 0 34px">
+
+    <div class="tiles">
+      <div class="tile">
+        <img src="img/fyp-wavy-pathlines.jpg" alt="CFD pathlines through a wavy microchannel showing oscillating flow" loading="lazy">
+        <h3>Challenging tasks</h3>
+        <p>The wavy-channel CFD. Many steady runs never converged, and the residual plots told us why: past a certain point the flow starts to oscillate and shed vortices. We re-ran those cases as transient and gave the correlation a regime switch between steady and oscillating flow.</p>
+      </div>
+      <div class="tile">
+        <img src="img/fyp-validation.jpg" alt="Slide: validation of the reduced-order model against a Fluent run with the GPU heat map" loading="lazy">
+        <h3>Joyful moments</h3>
+        <p>Seeing our reduced-order model land within 0.28 K of a full Fluent run on the real GPU heat map, after two corrections that each had a physical reason. A model that runs in seconds, and that we can trust.</p>
+      </div>
+      <div class="tile">
+        <img src="img/fyp-heatmap.jpg" alt="Per-SM heat-flux maps of the V100 GPU for prefill-like and decode-like workloads" loading="lazy">
+        <h3>AHA! moment</h3>
+        <p>My first AccelWattch numbers did not match the paper. The cause was the GPU clock: a newer config had moved from 1447 to 1132 MHz. Matching the calibration clock fixed it. A simulator is only valid where it was calibrated.</p>
+      </div>
+      <div class="tile">
+        <img src="img/fyp-flow-split.jpg" alt="Plot of flow split per channel for different header designs" loading="lazy">
+        <h3>Unexpected learning</h3>
+        <p>I built a full header model to predict how flow splits between channels, and then we moved it to backup: it is cleaner to let the optimiser choose the flow per channel and design the headers afterwards. Good work can still be the wrong step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band blue">
+  <div class="wrap">
+    <div class="collage">
+      <div class="stack">
+        <figure><img src="img/fyp-nu-chart.jpg" alt="Design chart of the fitted Nusselt number correlation for wavy channels, with the CFD points" loading="lazy"></figure>
+        <figure><img src="img/fyp-blocks.jpg" alt="The five blocks of the project method" loading="lazy"></figure>
+      </div>
+      <figure><img src="img/fyp-wavy-cfd.jpg" alt="Cross-sections and pathlines of the flow in a wavy microchannel from Ansys Fluent" loading="lazy"><figcaption>Left: the fitted wavy-channel Nusselt correlation with the CFD points, and the five blocks of our method. Right: pathlines through a wavy channel, from our Fluent runs.</figcaption></figure>
+    </div>
+
+    <div class="reflection" style="margin-top:34px">
+      <h3>Learning to Trust a Model</h3>
+      <p><span class="prompt">The mindset of an engineer.</span> The biggest thing this project taught me is that an engineer's first job is to know how much to trust a number. Every model we built, from the GPU heat map to the cold plate model to the wavy-channel correlation, was checked against something independent before we used it. Dr. Lakkis's rule stayed with me: laminar CFD can be trusted without experiments if the boundary conditions, properties, mesh and time step are handled properly. That is a responsibility, not a shortcut.</p>
+      <p><span class="prompt">Tackling challenges together.</span> Our work is split into blocks, and each of us owns one, but the blocks only work if they agree. When our first comparison with Fluent was off, the fix came from people talking across blocks: the CFD side showed where the error was, and the model side found the missing physics. Weekly meetings with Prof. Knio at KAUST taught us to prepare short, precise updates and to say clearly what we did not know yet.</p>
+      <p><span class="prompt">Skills I will carry forward.</span> Running and organising more than a hundred CFD cases on a shared cluster, fitting a correlation and reporting its range and error, and writing for a reader who was not in the room. These are the skills I want to use in graduate study on cooling and energy.</p>
+      <p><span class="prompt">How it shapes my future.</span> Data centres are becoming one of the largest new loads on the grid. This project showed me that the way we cool a single chip decides how much energy is spent just moving water, and whether the heat can be reused. In the spring we optimise the design and couple it to carbon capture, and I want to keep working on exactly this kind of problem.</p>
+      <p class="wc">About 300 words.</p>
+    </div>
+    <div class="pager"><a href="projects.html">← Projects</a><a href="index.html">Home →</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5" fill="none" stroke="#111" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="#111" stroke-width="1.8"/></svg><a href="mailto:imc08@mail.aub.edu">imc08@mail.aub.edu</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" fill="#111"/><path d="M7 10v7M7 7v.5M11 17v-7M11 13c0-2 1.5-3 3-3s3 1 3 3v4" stroke="#fff" stroke-width="2"/></svg><a href="https://www.linkedin.com/in/ibrahim-chahbaz-ab2502394" target="_blank" rel="noopener">linkedin.com/in/ibrahim-chahbaz</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#111" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/chahbazadam-coder" target="_blank" rel="noopener">github.com/chahbazadam-coder</a></div>
+      <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="none" stroke="#111" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="#111" stroke-width="1.8"/></svg><span>Beirut, Lebanon</span></div>
+    </div>
+    <p class="note">Ibrahim Chahbaz · MSFEA Final Year Project Digital Portfolio · American University of Beirut · December 2026</p>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
