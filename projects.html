@@ -169,8 +169,8 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
+        <figure><img src="img/m663-a4-flow.jpg" alt="Two maps of a 2 m by 1 m box. A cold air jet enters at the top right, runs down the right wall, along the floor and out of a small outlet at the bottom left, driving one large clockwise vortex. Top: speed, highest along the floor and at the outlet. Bottom: temperature, with the vortex core coolest and a warm layer along the floor." loading="lazy"><figcaption>Assignment 4, drawn for this portfolio from my solver's saved 80 × 40 solution: a cold jet drops in at the top right, sweeps the hot floor and leaves at the bottom left, turning the whole box into one large vortex.</figcaption></figure>
         <figure><img src="img/m663-diffusion.jpg" alt="A skewed quadrilateral domain meshed with a 20 by 20 non-orthogonal grid, and the temperature field computed on a 300 by 300 grid" loading="lazy"><figcaption>Assignment 1: the non-orthogonal grid (20 × 20) and the temperature field on the finest grid (300 × 300).</figcaption></figure>
-        <figure><img src="img/m663-convection.jpg" alt="A step profile convected at 45 degrees: smeared by the upwind scheme, sharp with the modified SMART scheme" loading="lazy"><figcaption>Assignment 2: the same step profile carried at 45°. Upwind (left) smears it; modified SMART (right) keeps it sharp.</figcaption></figure>
         <figure><img src="img/m663-profile.jpg" alt="Line plot across the centre of the domain: the exact solution is a sharp step at y = 0.5; first-order upwind spreads it from 0.2 to 1.0, while SMART rises from 0.4 to 0.6" loading="lazy"><figcaption>I re-ran my solver in MATLAB for this portfolio and cut both answers along the centre line: upwind spreads the step over most of the domain, SMART keeps it within a few cells.</figcaption></figure>
         <figure><img src="img/m663-cooling.jpg" alt="Three temperature maps of a tall steel plate at 10, 30 and 60 seconds: cold fronts move in from the top and bottom edges while the middle stays at 1000 K" loading="lazy"><figcaption>Also re-run for this portfolio: a 1000 K steel plate cooling from its top and bottom edges with Crank-Nicolson. The error against the exact solution falls from 22 K to 3.6 K as the sharp start smooths out.</figcaption></figure>
         <figure><img src="img/m663-transient.jpg" alt="Log-log plot of error against time step: slope 1 for backward Euler, slope 2 for Crank-Nicolson" loading="lazy" style="max-width:340px"><figcaption>Assignment 3: error against time step. The slopes confirm first order for backward Euler and second order for Crank-Nicolson.</figcaption></figure>
@@ -178,16 +178,17 @@
       <div>
         <h2 class="ptitle">A CFD Solver Written from Scratch</h2>
         <p class="course">MECH 663 · Computational Fluid Dynamics · Dr. Fadl Moukalled · Spring 2026</p>
-        <p>I use Ansys Fluent in my research, and I wanted to know exactly what it does. In this course I wrote my own finite-volume solver in MATLAB for two-dimensional, non-orthogonal structured grids, and grew it with each assignment.</p>
+        <p>I use Ansys Fluent in my research, and I wanted to know exactly what it does. In this course I wrote my own finite-volume solver in MATLAB for two-dimensional, non-orthogonal structured grids, and grew it with each assignment until it could solve a full flow with heat transfer.</p>
         <ul>
           <li><b>Diffusion:</b> heat conduction with a temperature-dependent conductivity and source on a skewed quadrilateral, with fixed-temperature, insulated and convective walls. Over-relaxed non-orthogonal correction, Green-Gauss gradients, line-by-line TDMA and Gauss-Seidel solvers. A grid study from 20 × 20 to 300 × 300 cells settled at 327.3 K, with 0.04 K between the last two grids.</li>
           <li><b>Convection:</b> first-order upwind and the modified SMART high-resolution scheme, added through deferred correction and tested on a step profile carried at 45°.</li>
+          <li><b>Full flow with heat transfer (the final assignment):</b> air jetting into a heated 2 m × 1 m box, solved for velocity, pressure and temperature together. I wrote the SIMPLE pressure-velocity coupling on a collocated grid with Rhie-Chow interpolation, then added SMART for momentum and energy, and ran it on 40 × 20, 80 × 40 and 160 × 80 grids. SMART gave a sharper jet and showed the low-pressure core of the vortex that upwind smeared out.</li>
           <li><b>Unsteady:</b> backward Euler and Crank-Nicolson time stepping, checked against the analytical solution. Crank-Nicolson's error was about 60 to 65 % of backward Euler's, and the measured orders were 1 and 2.</li>
         </ul>
         <div class="facts">
-          <div class="fact"><b>9 grids</b><span>from 20 × 20 to 300 × 300 cells</span></div>
-          <div class="fact"><b>0.04 K</b><span>change between the two finest grids</span></div>
-          <div class="fact"><b>4 schemes</b><span>two in space, two in time</span></div>
+          <div class="fact"><b>4</b><span>assignments, each built on the last</span></div>
+          <div class="fact"><b>16,000</b><span>jet Reynolds number in the final flow</span></div>
+          <div class="fact"><b>0.04 K</b><span>change between the two finest diffusion grids</span></div>
           <div class="fact"><b>1 and 2</b><span>measured orders of accuracy in time</span></div>
         </div>
         <div class="docs">
@@ -201,7 +202,7 @@
           <div class="body">
             <p><span class="prompt">The starting point.</span> Before this course, Fluent was a black box to me: I knew which settings to choose but not what they did inside.</p>
             <p><span class="prompt">My learning journey.</span> Writing every piece myself, from surface vectors and interpolation factors to the extra diffusion term that a skewed grid creates, showed me where numerical error comes from and why mesh quality matters.</p>
-            <p><span class="prompt">Challenges and growth.</span> My first grid study gave answers that jumped around. The cause was the convergence tolerance: the non-orthogonal correction had not settled, so I tightened it to 10<sup>-8</sup> and the study converged. The SMART scheme also needed under-relaxation to converge. A solution is only as good as its convergence.</p>
+            <p><span class="prompt">Challenges and growth.</span> My first grid study gave answers that jumped around. The cause was the convergence tolerance: the non-orthogonal correction had not settled, so I tightened it to 10<sup>-8</sup> and the study converged. The SMART scheme also needed under-relaxation to converge. In the final assignment the textbook under-relaxation (0.7 on velocity, 0.3 on pressure) blew up within 50 iterations from a standing start. Swapping it to 0.3 and 0.7 fixed the coarse grids, and starting the finest grid from the converged coarser answer got it most of the way. Even then the 160 × 80 case never settled, because at that resolution the jet's shear layer starts to go unsteady and a steady solver cannot follow it. I reported that honestly rather than hiding it. A solution is only as good as its convergence.</p>
             <p><span class="prompt">Impact and next steps.</span> I now read Fluent's settings as choices with consequences. When our wavy-channel runs in the FYP would not converge, I knew to check whether the flow itself had become unsteady before blaming the mesh.</p>
           </div>
         </details>
@@ -436,6 +437,7 @@
       <div class="media">
         <figure><img src="img/bci-emg-live.jpg" alt="Plot titled Live COM Stream: raw EMG from a leg muscle rising well above a flat orange threshold line during three shaded movement intervals and dropping back below it between them" loading="lazy"><figcaption>From my test recording (September 2025): the live EMG stream from the Arduino. Shaded bands are when the leg really moved; the orange line is the threshold calibrated at the start, and every 2-second window is scored against the truth.</figcaption></figure>
         <figure><img src="img/bci-eeg-intervals.jpg" alt="EEG trace of one channel with the windows the model flagged as movement shaded red and the rest green" loading="lazy"><figcaption>The EEG side of the same test: one channel, with the windows the model flagged as movement in red.</figcaption></figure>
+        <figure><img src="img/bci-brace-cad.jpg" alt="SOLIDWORKS model of the knee brace: an exploded view of the thigh cuff, motor, gear reducer, hinge links and calf cuff, with front and side views of the assembled frame" loading="lazy"><figcaption>Version 1 of the brace in SOLIDWORKS: exploded view, then front and side. The motor and reducer sit on the knee hinge.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Signal flow of the brain-controlled knee brace: EEG through EEGNet and EMG from three leg muscles are fused into one movement decision that drives the brace">
 <defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>
@@ -463,13 +465,13 @@
       </div>
       <div>
         <h2 class="ptitle">A Brain-Controlled Knee Brace</h2>
-        <p class="course">Independent project · September 2025 to now</p>
+        <p class="course">Project with Abdulrahman Kobeissi · September 2025 to now</p>
         <p>People recovering from injury or living with weak legs could walk more easily with a powered knee brace, but the brace has to know when they want to move. I built a brain-computer interface that combines brain signals (EEG) with muscle signals (EMG) to detect that intent, using consumer-grade sensors to keep it affordable.</p>
         <ul>
           <li>An EEGNet deep-learning model in PyTorch that detects movement intent from EEG at 76.2 % accuracy.</li>
           <li>A real-time EMG system on an Arduino that monitors three leg muscles with 42 ms latency.</li>
           <li>A fusion algorithm that combines both signals for redundant control, with an end-to-end response under 100 ms.</li>
-          <li>FEA of the brace structure in SOLIDWORKS under walking loads.</li>
+          <li>The brace itself: a modular frame 406 mm long with a two-hinge knee joint that follows the knee's natural motion, adjustable connectors, and 0 to 100° of bend. Under worst-case walking loads (an 80 N·m knee moment and three times body weight) our FEA gave a peak stress of 250 MPa in aluminium 7075, a safety factor of 2.0. Checking the size against body-measurement data showed the thigh cuff was 15 to 20 % too small for an average adult, so version 2 widens it.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>76.2 %</b><span>intent detection accuracy</span></div>
