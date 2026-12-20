@@ -2,7 +2,7 @@
 
 MSFEA Final Year Project Digital Portfolio (MECH 501, American University of Beirut).
 
-Live site: https://chahbazadam-coder.github.io/fyp-portfolio/
+Live site: https://ichahbaz123.github.io/fyp-portfolio/
 
 Pages follow the MSFEA FYP Student Template:
 
