@@ -42,6 +42,7 @@
       <li><a href="#vtol">VTOL UAV</a></li>
       <li><a href="#vip">Water-scooping UAV</a></li>
       <li><a href="#bci">Knee brace</a></li>
+      <li><a href="#boat">RC boat</a></li>
       <li><a href="#akhtabot">Soft arm</a></li>
       <li><a href="#more">More</a></li>
     </ul>
@@ -431,6 +432,8 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
+        <figure><img src="img/bci-emg-live.jpg" alt="Plot titled Live COM Stream: raw EMG from a leg muscle rising well above a flat orange threshold line during three shaded movement intervals and dropping back below it between them" loading="lazy"><figcaption>From my test recording (September 2025): the live EMG stream from the Arduino. Shaded bands are when the leg really moved; the orange line is the threshold calibrated at the start, and every 2-second window is scored against the truth.</figcaption></figure>
+        <figure><img src="img/bci-eeg-intervals.jpg" alt="EEG trace of one channel with the windows the model flagged as movement shaded red and the rest green" loading="lazy"><figcaption>The EEG side of the same test: one channel, with the windows the model flagged as movement in red.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Signal flow of the brain-controlled knee brace: EEG through EEGNet and EMG from three leg muscles are fused into one movement decision that drives the brace">
 <defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>
@@ -486,10 +489,72 @@
 </article>
 <div class="divider" aria-hidden="true"></div>
 
-<!-- 11. Akhtabot -->
-<article class="project" id="akhtabot">
+<!-- 11. RC boat -->
+<article class="project" id="boat">
   <div class="wrap">
     <div class="prow">
+      <div class="media">
+        <div class="svgbox fit">
+<svg viewBox="0 0 760 340" role="img" aria-label="Side profile of a single-step planing hull 445 mm long with the step 245 mm from the transom, and three cross-sections showing the deadrise falling from 25 degrees at the bow to 20 at mid-length and 16 at the transom">
+<defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c55b1" stop-opacity=".16"/><stop offset="1" stop-color="#3c55b1" stop-opacity=".03"/></linearGradient></defs>
+<g font-size="19">
+<rect x="40" y="150" width="680" height="34" fill="url(#gw)"/>
+<line x1="40" y1="150" x2="720" y2="150" stroke="var(--blue)" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="44" y="210" fill="var(--blue)" font-size="17">waterline</text>
+<path d="M70 92 L680 96 L693 158 L350 158 L350 172 L215 172 C150 170, 95 140, 70 92 Z" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+<path d="M350 158 L350 172" stroke="var(--heat)" stroke-width="4"/>
+<circle cx="700" cy="168" r="9" fill="#fff" stroke="var(--heat)" stroke-width="2"/><line x1="690" y1="150" x2="700" y2="168" stroke="var(--heat)" stroke-width="2"/>
+<text x="560" y="208" fill="var(--heat)" font-size="17">propeller 60 to 70 %</text><text x="560" y="228" fill="var(--heat)" font-size="17">under water</text>
+<line x1="352" y1="40" x2="691" y2="40" stroke="var(--mute)" stroke-width="1.5" marker-start="url(#arh)" marker-end="url(#arh)"/>
+<line x1="350" y1="46" x2="350" y2="150" stroke="var(--mute)" stroke-dasharray="3 4"/>
+<text x="390" y="30">step 245 mm from the transom</text>
+<text x="228" y="202" fill="var(--heat)" font-weight="600">10 mm step</text><text x="228" y="222" fill="var(--mute)" font-size="17">air vents the hull</text>
+<text x="78" y="72" font-weight="600">Bow</text><text x="545" y="82" font-weight="600">Transom, 12° rake</text>
+<g transform="translate(0,4)">
+<g transform="translate(150,0)"><path d="M-70 250 L-70 280 L0 313 L70 280 L70 250" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="-38" y="336" font-weight="600">bow 25°</text></g>
+<g transform="translate(380,0)"><path d="M-70 250 L-70 285 L0 310 L70 285 L70 250" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="-36" y="336" font-weight="600">mid 20°</text></g>
+<g transform="translate(610,0)"><path d="M-70 250 L-70 290 L0 310 L70 290 L70 250" fill="#fff" stroke="var(--ink)" stroke-width="2"/><text x="-58" y="336" font-weight="600">transom 16°</text></g>
+</g>
+</g></svg>
+        </div>
+        <figcaption>The baseline hull, drawn for this portfolio from our design notes: one step under the hull, and a V-shaped bottom that flattens from bow to stern.</figcaption>
+      </div>
+      <div>
+        <h2 class="ptitle">An RC Speed Boat for a Pool Race</h2>
+        <p class="course">MECH 421 · Manufacturing Processes I · Dr. Rami Fayad · Fall 2025</p>
+        <p>Teams of five had to design and build a remote-controlled boat no bigger than 450 × 250 × 200 mm, then race it the length of AUB's Charles Hostler pool, scored on how much load it carries and how fast it crosses. Every team got the same motor, propeller and battery, so the hull and the build were what made the difference. The course also asked us to use at least five manufacturing processes.</p>
+        <p>The team split into three streams. I was on hull geometry and hydrodynamics with two teammates, and ran the hull CFD in Ansys with one of them.</p>
+        <ul>
+          <li><strong>Choosing a hull:</strong> we compared flat, V, catamaran and stepped hulls from the planing-hull literature and chose a stepped planing hull. A step lets air under the rear of the hull, so less of it drags through the water at speed.</li>
+          <li><strong>Setting the numbers from research:</strong> the step 245 mm from the transom, near the optimum position reported by the Naples systematic series of stepped hulls; 10 mm high, about 4 % of the beam; and a deadrise falling from 25° at the bow to 16° at the transom.</li>
+          <li><strong>Six hulls to compare:</strong> one step, two steps, a swept step, a triple step, and steeper and flatter bottoms, drawn in CAD so CFD could rank them.</li>
+          <li><strong>The build:</strong> a fibreglass-and-epoxy hull over a foam core, PLA printed parts, a motor mount adjustable from 0 to 5°, and electronic steering.</li>
+        </ul>
+        <div class="facts">
+          <div class="fact"><b>450 mm</b><span>longest boat allowed</span></div>
+          <div class="fact"><b>6</b><span>hull variants for CFD</span></div>
+          <div class="fact"><b>25° to 16°</b><span>deadrise, bow to stern</span></div>
+          <div class="fact"><b>5</b><span>team members in three streams</span></div>
+        </div>
+        <ul class="tags"><li>Hull design</li><li>Ansys CFD</li><li>SOLIDWORKS</li><li>Composites</li><li>3D printing</li></ul>
+        <details class="more">
+          <summary>Reflection</summary>
+          <div class="body">
+            <p><span class="prompt">My learning journey.</span> With the motor fixed for everyone, I had to win on shape, so I learned to read naval-architecture papers and turn their findings into dimensions we could cut. The race also forced a trade-off: a hull that carries more load sits deeper and drags more, so speed and load pulled the design in opposite directions.</p>
+            <p><span class="prompt">What I would do differently.</span> Build a quick foam test hull in the first weeks and tow it in the pool. Cheap tests would have told us earlier which CFD results to trust.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</article>
+<div class="divider" aria-hidden="true"></div>
+
+<!-- 12. Akhtabot -->
+<article class="project" id="akhtabot">
+  <div class="wrap">
+    <div class="prow flip">
       <div class="media">
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Diagram of a cable-driven continuum arm curling around a berry, with stepper motors pulling three cables and a camera spotting ripe berries">
@@ -565,12 +630,7 @@
         <p class="when">MSFEA · June to October 2025</p>
         <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with CAD and FEA under walking loads, MATLAB/Simulink energy analysis against a 75 % capture benchmark, and a cost and payback study of the busiest spots on campus.</p>
       </div>
-      <div class="card">
-        <h3>RC racing boat</h3>
-        <p class="when">MECH 421 · Dr. Rami Fayad</p>
-        <p>A competition RC boat taken from concept to open water: CFD of the hull in Ansys, a fibreglass hull with PLA parts, and electronic steering.</p>
-      </div>
-      <div class="card">
+            <div class="card">
         <h3>Stair-climbing robot</h3>
         <p class="when">MECH 332</p>
         <p>An Arduino-controlled robot that carries tools up stairs on curved-spoke tri-wheels, with kinematic analysis, FEA and 3D-printed parts.</p>
