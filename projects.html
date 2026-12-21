@@ -54,16 +54,15 @@
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/fyp-heatmap.jpg" alt="Heat-flux maps of the NVIDIA V100 GPU and its four HBM memory stacks for a compute-heavy and a memory-heavy workload" loading="lazy"><figcaption>The non-uniform heat-flux map of the V100 GPU that drives the whole design, built from AccelWattch power simulations.</figcaption></figure>
-        <figure><img src="img/m607-results.jpg" alt="Slide: results of the reduced-order model against Fluent after two adjustments" loading="lazy"><figcaption>The reduced-order model against Fluent: after two physical corrections it is within 0.28 K at the hot spot.</figcaption></figure>
+        <figure><img src="img/fyp-heatmap.jpg" alt="Heat-flux maps of the NVIDIA V100 GPU and its four HBM memory stacks for a compute-heavy and a memory-heavy workload" loading="lazy"><figcaption>The GPU heat-flux map that drives the design.</figcaption></figure>
+        <figure><img src="img/m607-results.jpg" alt="Slide: results of the reduced-order model against Fluent after two adjustments" loading="lazy"><figcaption>Our model against Fluent: within 0.28 K at the hot spot.</figcaption></figure>
       </div>
       <div>
         <h2 class="ptitle">Microchannel Cold Plates for AI Chips</h2>
         <p class="course">MECH 501 · Final Year Project (Group 16) · 2026 to 2027</p>
-        <p>AI data centres spend 25 to 40 % of their power on cooling, and the heat leaves too cool to reuse. Our team is designing the liquid cold plate that sits on an NVIDIA V100 GPU so it can run on warm water (45 to 70 °C), keep the GPU under 105 °C and its memory under 95 °C at the lowest pumping power, and send hot enough water to a direct air capture unit that uses the heat to release captured CO<sub>2</sub>.</p>
+        <p>We are designing the liquid cold plate for an NVIDIA V100 GPU so it runs on warm water (45 to 70 °C), stays under 105 °C at the lowest pumping power, and passes its waste heat to a CO<sub>2</sub> capture unit.</p>
         <p>Advisor: Dr. Issam Lakkis (AUB) · Collaborator: Prof. Omar Knio (KAUST) · Team: Ibrahim Chahbaz, Afif El Bsat, Cyrine Jaber, Serge Haddad.</p>
-        <p class="short">The model at the heart of it</p>
-        <p>The optimiser needs thousands of plate evaluations that Fluent could never run, so the design loop runs on a reduced-order model. Afif El Bsat, Serge Haddad and I built it first as our MECH 607 (Micro Flows) project with Prof. Lakkis. The plate is cut into blocks joined by conduction, convection and caloric resistances, and the water is marched down each channel. I built the GPU heat-flux map, the pressure circuit of each channel and the developing-flow closures for the Nusselt number and friction. Against a 9.5-million-cell Fluent run of a copper plate with 23 channels at 237.8 W, the plain model was 1.3 K hot and 14 % high in pressure drop; adding fin conduction and a wall-viscosity correction brought it to 0.28 K and 2.6 %.</p>
+        <p>My main part is the reduced-order model that lets the optimiser test thousands of designs. Against a 9.5-million-cell Fluent run it is within 0.28 K at the hot spot and 2.6 % in pressure drop.</p>
         <div class="docs">
           <a class="btn" href="fyp-highlights.html">FYP journey and reflection</a>
           <a class="btn ghost" href="docs/fyp-fall-presentation.pdf" target="_blank" rel="noopener">Fall presentation (PDF)</a>
@@ -74,10 +73,8 @@
         <details class="more">
           <summary>Reflection on the reduced-order model</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Uniform-flux correlations only tell you the outlet temperature. A real GPU has hot cores next to cooler memory, so every block needs its own wall temperature.</p>
-            <p><span class="prompt">My learning journey.</span> I learned how much physics sits inside one closure: where the flow is still developing, which of three Nusselt regions a block is in, and how viscosity changes by almost half between 40 and 80 °C.</p>
-            <p><span class="prompt">Challenges and growth.</span> Our first comparison with Fluent was off. Rather than add a fudge factor, we asked which physics was missing, found two (heat spreading through the fins and thinner water at the hot wall), and each correction had a clear reason.</p>
-            <p><span class="prompt">Next steps.</span> Extending the model to wavy channels with the correlation our team fitted from CFD, then running the optimiser. The full FYP reflection is on the <a href="fyp-highlights.html">FYP Highlights</a> page.</p>
+            <p><span class="prompt">The starting point.</span> A real GPU has hot cores next to cooler memory, so every block of the plate needs its own wall temperature.</p>
+            <p><span class="prompt">Challenges and growth.</span> Our first model disagreed with Fluent. Instead of a fudge factor, we found the two pieces of missing physics. More on the <a href="fyp-highlights.html">FYP Highlights</a> page.</p>
           </div>
         </details>
       </div>
@@ -91,33 +88,29 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/orbit-rig.jpg" alt="The OrbitScan rig: a turntable holding a finger cast, a motorised tilt arm carrying a phone, and a red LED ring light" loading="lazy"><figcaption>The working prototype: the cast turns on the turntable while the arm moves the phone around it under the LED ring.</figcaption></figure>
+        <figure><img src="img/orbit-rig.jpg" alt="The OrbitScan rig: a turntable holding a finger cast, a motorised tilt arm carrying a phone, and a red LED ring light" loading="lazy"><figcaption>The working prototype: the cast turns while the arm moves the phone around it.</figcaption></figure>
         <div class="thumbs">
           <figure><img src="img/orbit-rig-blue.jpg" alt="Top view of the rig with the LED ring lit in blue" loading="lazy"></figure>
           <figure><img src="img/orbit-led-holder.jpg" alt="Drawing of the LED ring holder version 2 compared with the original" loading="lazy"></figure>
         </div>
-        <figcaption>Left: the rig with the ring light in blue. Right: the LED ring holder I redesigned for the 90 mm ring the team could buy.</figcaption>
+        <figcaption>The rig, and the LED ring holder I redesigned.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">OrbitScan</h2>
         <p class="course">MECH 525 · Product Design and Development (Team 2) · Fall 2026</p>
-        <p>A silicone finger prosthesis stays on by suction alone, so its fit has to be right to a fraction of a millimetre, and today every step from cast to prosthesis is done by hand. Digital workflows need a precise scanner (thousands of dollars) or a modelling specialist, which most small clinics in Lebanon cannot afford.</p>
-        <p>OrbitScan is a low-cost motorised photogrammetry rig: a turntable rotates the plaster cast while a tilt arm carries the clinic's own phone around it at a fixed 180 mm, under an LED ring, and software reconstructs a scaled 3D model. Design targets: 0.10 mm mean error, 98 % coverage, under 30 minutes per cast and under $400 of hardware.</p>
+        <p>A low-cost scanning rig for prosthetics clinics: a turntable turns the plaster cast while an arm carries the clinic's own phone around it, and software builds a 3D model. Targets: 0.10 mm error, under 30 minutes and under $400.</p>
         <p class="short">My part</p>
         <ul>
-          <li>FEA of the 3D-printed arm in Ansys (static, modal and fatigue), checked by hand: sag 0.65 mm (hand calculation within 4 %), first mode 20 Hz, PLA chosen over PETG.</li>
-          <li>The design standards chapter (ISO 12836, VDI/VDE 2634, ISO 12100 and 13854 pinch gaps, IEC 62471 light safety).</li>
-          <li>Fixes during the build: LED ring holder v2, a turntable housing that could actually be assembled, and 124-tooth pulleys so the belts we could buy locally would fit.</li>
-          <li>The motor and LED control reference (ESP32, two DRV8825 drivers, NEMA-17 motors, WS2812 ring).</li>
+          <li>FEA of the 3D-printed arm in Ansys, checked by hand (0.65 mm sag).</li>
+          <li>The design standards chapter.</li>
+          <li>Build fixes so the parts could be assembled with local belts.</li>
         </ul>
         <ul class="tags"><li>SOLIDWORKS</li><li>Ansys FEA</li><li>3D printing</li><li>ESP32</li><li>Photogrammetry</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> We began from a clinic problem, not a technology: the fit of a finger prosthesis decides whether patients keep wearing it.</p>
-            <p><span class="prompt">My learning journey.</span> FEA was only half the job. Checking it against a cantilever hand calculation and a mesh study is what made me trust 0.65 mm, and the modal result set a real rule for the firmware: keep the motor step rate away from the 108 to 116 Hz arm modes.</p>
-            <p><span class="prompt">Challenges and growth.</span> The build exposed what the CAD hid: a bearing seat that could not be assembled, 350 mm belts that were out of stock, a holder sized for a ring we did not have. Each fix was small, but together they taught me to design around what can be bought and printed this week.</p>
-            <p><span class="prompt">Impact and next steps.</span> The rig runs, but the accuracy targets are not measured yet. Next is scanning a reference cast and comparing it to a known geometry, which is exactly what the standards chapter says we must do before claiming medical-grade scans.</p>
+            <p><span class="prompt">My learning journey.</span> Checking the FEA against a hand calculation is what made me trust it.</p>
+            <p><span class="prompt">Next steps.</span> Measure the real accuracy by scanning a reference cast.</p>
           </div>
         </details>
       </div>
@@ -131,13 +124,13 @@
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/bb-setup.jpg" alt="The ball-and-beam setup: an acrylic V-groove beam on a centre pivot, tilted by a servo, with an infrared sensor at one end" loading="lazy"><figcaption>The final setup: acrylic V-groove beam, servo and link under the beam, infrared distance sensor at one end, Arduino Mega.</figcaption></figure>
-        <figure><img src="img/bb-results.jpg" alt="Ball position and servo command for six release runs with the PD and lag-lead controllers" loading="lazy"><figcaption>Six release runs on the hardware, compared with the simulation. Dashed lines: the ±3 cm tolerance.</figcaption></figure>
+        <figure><img src="img/bb-setup.jpg" alt="The ball-and-beam setup: an acrylic V-groove beam on a centre pivot, tilted by a servo, with an infrared sensor at one end" loading="lazy"><figcaption>The final setup: beam, servo, distance sensor and Arduino.</figcaption></figure>
+        <figure><img src="img/bb-results.jpg" alt="Ball position and servo command for six release runs with the PD and lag-lead controllers" loading="lazy"><figcaption>Six hardware runs against the simulation (dashed: ±3 cm).</figcaption></figure>
       </div>
       <div>
         <h2 class="ptitle">Balancing a Ball on a Beam</h2>
         <p class="course">MECH 436 · Control Systems (team of three) · Fall 2026</p>
-        <p>The task: bring a ball back to the centre of a beam and keep it there, settling in under 3 s with under 5 % overshoot, using two controllers designed by a systematic method. With Dimitry Sallit and Tala Rajab, we designed and laser-cut the beam, modelled the ball, lever and servo, identified the real gain from tilt tests, designed a PD and a lag-lead controller by root locus, and ran them on the Arduino from Simulink.</p>
+        <p>With Dimitry Sallit and Tala Rajab, I built a beam that brings a ball back to its centre, and designed a PD and a lag-lead controller by root locus, run on an Arduino from Simulink.</p>
         <div class="facts">
           <div class="fact"><b>0.8 to 1.4 s</b><span>lag-lead settling inside ±3 cm, all 3 runs</span></div>
           <div class="fact"><b>≤ 2.1 %</b><span>overshoot in all 6 hardware runs</span></div>
@@ -152,10 +145,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> On paper this is a textbook plant with two poles at the origin. On the bench it was a real ball in a taped groove.</p>
-            <p><span class="prompt">My learning journey.</span> For the first second the hardware followed our simulation closely, which showed the model and the identified gain were right. After that the real ball slowed 2 to 4 cm before the centre and stopped, something our friction-free model could not show.</p>
-            <p><span class="prompt">Challenges and growth.</span> Instead of tuning until it looked good, we measured: a resting ball needed 3.4° to over 10° of tilt to start, while the controllers only give about 2° near the centre. That single test explained the behaviour, and it also explained why adding an integral term made things worse, not better.</p>
-            <p><span class="prompt">Impact and next steps.</span> I now report where a controller meets the specification and where it does not, with the reason. Next time I would model static friction from the start and test the groove surface, our most likely cause.</p>
+            <p><span class="prompt">My learning journey.</span> The hardware matched our simulation for the first second, then the ball stopped short of the centre.</p>
+            <p><span class="prompt">Challenges and growth.</span> A simple tilt test showed static friction was the cause, which our model had left out.</p>
           </div>
         </details>
       </div>
@@ -169,21 +160,19 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/m663-a4-flow.jpg" alt="Two maps of a 2 m by 1 m box. A cold air jet enters at the top right, runs down the right wall, along the floor and out of a small outlet at the bottom left, driving one large clockwise vortex. Top: speed, highest along the floor and at the outlet. Bottom: temperature, with the vortex core coolest and a warm layer along the floor." loading="lazy"><figcaption>Assignment 4, drawn for this portfolio from my solver's saved 80 × 40 solution: a cold jet drops in at the top right, sweeps the hot floor and leaves at the bottom left, turning the whole box into one large vortex.</figcaption></figure>
-        <figure><img src="img/m663-diffusion.jpg" alt="A skewed quadrilateral domain meshed with a 20 by 20 non-orthogonal grid, and the temperature field computed on a 300 by 300 grid" loading="lazy"><figcaption>Assignment 1: the non-orthogonal grid (20 × 20) and the temperature field on the finest grid (300 × 300).</figcaption></figure>
-        <figure><img src="img/m663-profile.jpg" alt="Line plot across the centre of the domain: the exact solution is a sharp step at y = 0.5; first-order upwind spreads it from 0.2 to 1.0, while SMART rises from 0.4 to 0.6" loading="lazy"><figcaption>I re-ran my solver in MATLAB for this portfolio and cut both answers along the centre line: upwind spreads the step over most of the domain, SMART keeps it within a few cells.</figcaption></figure>
-        <figure><img src="img/m663-cooling.jpg" alt="Three temperature maps of a tall steel plate at 10, 30 and 60 seconds: cold fronts move in from the top and bottom edges while the middle stays at 1000 K" loading="lazy"><figcaption>Also re-run for this portfolio: a 1000 K steel plate cooling from its top and bottom edges with Crank-Nicolson. The error against the exact solution falls from 22 K to 3.6 K as the sharp start smooths out.</figcaption></figure>
-        <figure><img src="img/m663-transient.jpg" alt="Log-log plot of error against time step: slope 1 for backward Euler, slope 2 for Crank-Nicolson" loading="lazy" style="max-width:340px"><figcaption>Assignment 3: error against time step. The slopes confirm first order for backward Euler and second order for Crank-Nicolson.</figcaption></figure>
+        <figure><img src="img/m663-a4-flow.jpg" alt="Two maps of a 2 m by 1 m box. A cold air jet enters at the top right, runs down the right wall, along the floor and out of a small outlet at the bottom left, driving one large clockwise vortex. Top: speed, highest along the floor and at the outlet. Bottom: temperature, with the vortex core coolest and a warm layer along the floor." loading="lazy"><figcaption>Assignment 4 from my solver: a cold jet sweeps the hot floor and turns the box into one large vortex.</figcaption></figure>
+        <figure><img src="img/m663-diffusion.jpg" alt="A skewed quadrilateral domain meshed with a 20 by 20 non-orthogonal grid, and the temperature field computed on a 300 by 300 grid" loading="lazy"><figcaption>Assignment 1: the skewed grid and the temperature field.</figcaption></figure>
+        <figure><img src="img/m663-profile.jpg" alt="Line plot across the centre of the domain: the exact solution is a sharp step at y = 0.5; first-order upwind spreads it from 0.2 to 1.0, while SMART rises from 0.4 to 0.6" loading="lazy"><figcaption>Upwind smears the step; SMART keeps it sharp.</figcaption></figure>
+        <figure><img src="img/m663-cooling.jpg" alt="Three temperature maps of a tall steel plate at 10, 30 and 60 seconds: cold fronts move in from the top and bottom edges while the middle stays at 1000 K" loading="lazy"><figcaption>A hot steel plate cooling, solved with Crank-Nicolson.</figcaption></figure>
+        <figure><img src="img/m663-transient.jpg" alt="Log-log plot of error against time step: slope 1 for backward Euler, slope 2 for Crank-Nicolson" loading="lazy" style="max-width:340px"><figcaption>Error against time step: first and second order, as expected.</figcaption></figure>
       </div>
       <div>
         <h2 class="ptitle">A CFD Solver Written from Scratch</h2>
         <p class="course">MECH 663 · Computational Fluid Dynamics · Dr. Fadl Moukalled · Spring 2026</p>
-        <p>I use Ansys Fluent in my research, and I wanted to know exactly what it does. In this course I wrote my own finite-volume solver in MATLAB for two-dimensional, non-orthogonal structured grids, and grew it with each assignment until it could solve a full flow with heat transfer.</p>
+        <p>I wrote my own finite-volume solver in MATLAB to understand what Fluent does inside, and grew it over four assignments: diffusion, convection, unsteady flow, and finally a full flow with heat transfer.</p>
         <ul>
-          <li><b>Diffusion:</b> heat conduction with a temperature-dependent conductivity and source on a skewed quadrilateral, with fixed-temperature, insulated and convective walls. Over-relaxed non-orthogonal correction, Green-Gauss gradients, line-by-line TDMA and Gauss-Seidel solvers. A grid study from 20 × 20 to 300 × 300 cells settled at 327.3 K, with 0.04 K between the last two grids.</li>
-          <li><b>Convection:</b> first-order upwind and the modified SMART high-resolution scheme, added through deferred correction and tested on a step profile carried at 45°.</li>
-          <li><b>Full flow with heat transfer (the final assignment):</b> air jetting into a heated 2 m × 1 m box, solved for velocity, pressure and temperature together. I wrote the SIMPLE pressure-velocity coupling on a collocated grid with Rhie-Chow interpolation, then added SMART for momentum and energy, and ran it on 40 × 20, 80 × 40 and 160 × 80 grids. SMART gave a sharper jet and showed the low-pressure core of the vortex that upwind smeared out.</li>
-          <li><b>Unsteady:</b> backward Euler and Crank-Nicolson time stepping, checked against the analytical solution. Crank-Nicolson's error was about 60 to 65 % of backward Euler's, and the measured orders were 1 and 2.</li>
+          <li><b>Final assignment:</b> a cold air jet in a heated 2 m × 1 m box, solved with SIMPLE and the SMART scheme on three grids.</li>
+          <li><b>Checks:</b> grid studies and exact solutions at every step.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>4</b><span>assignments, each built on the last</span></div>
@@ -200,10 +189,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Before this course, Fluent was a black box to me: I knew which settings to choose but not what they did inside.</p>
-            <p><span class="prompt">My learning journey.</span> Writing every piece myself, from surface vectors and interpolation factors to the extra diffusion term that a skewed grid creates, showed me where numerical error comes from and why mesh quality matters.</p>
-            <p><span class="prompt">Challenges and growth.</span> My first grid study gave answers that jumped around. The cause was the convergence tolerance: the non-orthogonal correction had not settled, so I tightened it to 10<sup>-8</sup> and the study converged. The SMART scheme also needed under-relaxation to converge. In the final assignment the textbook under-relaxation (0.7 on velocity, 0.3 on pressure) blew up within 50 iterations from a standing start. Swapping it to 0.3 and 0.7 fixed the coarse grids, and starting the finest grid from the converged coarser answer got it most of the way. Even then the 160 × 80 case never settled, because at that resolution the jet's shear layer starts to go unsteady and a steady solver cannot follow it. I reported that honestly rather than hiding it. A solution is only as good as its convergence.</p>
-            <p><span class="prompt">Impact and next steps.</span> I now read Fluent's settings as choices with consequences. When our wavy-channel runs in the FYP would not converge, I knew to check whether the flow itself had become unsteady before blaming the mesh.</p>
+            <p><span class="prompt">My learning journey.</span> Writing every piece myself showed me where numerical error comes from.</p>
+            <p><span class="prompt">Challenges and growth.</span> The finest grid never settled because the jet turns unsteady there. I reported it as it was.</p>
           </div>
         </details>
       </div>
@@ -217,7 +204,7 @@
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/canyon-velocity.jpg" alt="CFD velocity field in a street canyon: a rising plume of air pulled out by the heated facade" loading="lazy"><figcaption>Velocity field: the sun-heated facade pulls a rising plume of air out of the canyon.</figcaption></figure>
+        <figure><img src="img/canyon-velocity.jpg" alt="CFD velocity field in a street canyon: a rising plume of air pulled out by the heated facade" loading="lazy"><figcaption>The sun-heated facade pulls air out of the canyon.</figcaption></figure>
         <div class="thumbs">
           <figure><img src="img/canyon-temperature.jpg" alt="CFD temperature field in the street canyon" loading="lazy"></figure>
           <figure><img src="img/canyon-radiation.jpg" alt="Incident solar radiation on the canyon facades" loading="lazy"></figure>
@@ -227,17 +214,14 @@
       <div>
         <h2 class="ptitle">Cooling Streets with Sunlight</h2>
         <p class="course">Research · Dr. Issam Lakkis · January 2026 to now</p>
-        <p>Streets between tall buildings trap hot, still air. The idea we are testing is to make one facade absorb sunlight on purpose (with selective coatings) and keep the other cool (with reflective coatings), so the temperature difference drives air out of the canyon without fans, even on days with no wind.</p>
-        <p>I built the Ansys Fluent model with solar radiation and ran it on the AUB Octopus HPC cluster, compared five facade strategies, chose the best one and swept wind speeds of 0, 1, 3 and 5 m/s to see how the air changes per hour respond.</p>
+        <p>Can sunlight cool a street? We heat one facade on purpose and keep the other cool, so the temperature difference pushes hot air out without fans. I built the Fluent model with solar radiation, ran it on the Octopus HPC cluster and compared five facade strategies at four wind speeds.</p>
         <p class="muted" style="font-size:14px">The full report is unpublished, so only figures are shown here.</p>
         <ul class="tags"><li>Ansys Fluent</li><li>Solar radiation</li><li>Natural convection</li><li>HPC</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Mediterranean cities like Beirut get hotter every summer, and mechanical cooling makes the street hotter still. I wanted a passive answer.</p>
-            <p><span class="prompt">My learning journey.</span> Buoyant flow is unsteady, and a steady laminar run can look converged while hiding what really happens. I learned to screen ideas with cheap runs and confirm the winner with fully converged transient turbulent runs.</p>
-            <p><span class="prompt">Challenges and growth.</span> Every boundary condition mattered, from facade emissivity to the outside heat transfer coefficient. A simulation is an experiment: plan it, validate it and question each input.</p>
-            <p><span class="prompt">Impact and next steps.</span> Next are moving the heated patches to maximise ventilation, a mesh independence study and a thermal comfort evaluation.</p>
+            <p><span class="prompt">My learning journey.</span> Buoyant flow is unsteady: a run can look converged and still be wrong.</p>
+            <p><span class="prompt">Next steps.</span> Moving the heated patches, a mesh study and a comfort check.</p>
           </div>
         </details>
       </div>
@@ -275,16 +259,13 @@
       <div>
         <h2 class="ptitle">Robot Safety in 3D Concrete Printing</h2>
         <p class="course">Research · Dr. Hiam Khoury · September 2025 to now · EC3 2026</p>
-        <p>Large 3D concrete printers work next to people, and most safety systems only look at distance. Our work adds the worker's state: a stressed or tired worker near the gantry is a different risk from a calm one, and current standards (ISO/ASTM 52939:2023) leave this gap open.</p>
-        <p>The system has two layers. Wearable sensors feed machine-learning models of stress, cognitive load, fatigue and fear; UWB and LiDAR measure distance. Together they set the printer's speed. A supervisory controller was validated across 50 simulation scenarios with no critical safety violation. The taxonomy and digital-twin architecture were presented as paper 473 at EC3 2026 in Corfu.</p>
+        <p>A safety system for 3D concrete printers that watches both where the worker is and how they feel. Wearables estimate stress and fatigue, UWB and LiDAR measure distance, and together they set the printer's speed. Presented as a paper at EC3 2026 in Corfu.</p>
         <ul class="tags"><li>Python</li><li>Machine learning</li><li>Sensor fusion</li><li>Digital twins</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Construction robots are arriving faster than the safety rules for working next to them.</p>
-            <p><span class="prompt">My learning journey.</span> I learned how a research idea becomes a paper strangers can review, and how to defend it in a room of experts from computing and construction, not mechanical engineering.</p>
-            <p><span class="prompt">Challenges and growth.</span> Four psychological states are hard to merge into one decision. We are testing whether stress and fear move together, and whether cognitive load and fatigue do, before grouping them. Check that your categories match the data before you build on them.</p>
-            <p><span class="prompt">Next steps.</span> Moving from simulation to an implementation on a real site, with a digital twin for validation.</p>
+            <p><span class="prompt">My learning journey.</span> How a research idea becomes a paper that strangers review.</p>
+            <p><span class="prompt">Next steps.</span> From simulation to a real site.</p>
           </div>
         </details>
       </div>
@@ -298,24 +279,21 @@
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/arive-scout.jpg" alt="Map of a building floor showing the area the drone saw in blue and the path it flew while exploring on its own" loading="lazy"><figcaption>A full scout mission in simulation: the drone explores a floor it has never seen (blue: what it saw, line: its path), maps it, comes home and lands.</figcaption></figure>
+        <figure><img src="img/arive-scout.jpg" alt="Map of a building floor showing the area the drone saw in blue and the path it flew while exploring on its own" loading="lazy"><figcaption>A full scout mission in simulation: explore, map, return and land.</figcaption></figure>
         <div class="thumbs">
           <figure><img src="img/arive-sim.jpg" alt="Gazebo simulation of a building under construction, with the drone flying inside" loading="lazy"></figure>
           <figure><img src="img/arive-semantic.jpg" alt="3D LiDAR map of a hall labelled by a neural network into ceiling, floor, wall, beam and clutter" loading="lazy"></figure>
         </div>
-        <figcaption>Left: a real building floor rebuilt in Gazebo from its plans. Right: the drone's 3D map labelled by a neural network (walls, floor, ceiling, beams, clutter).</figcaption>
+        <figcaption>A real floor rebuilt in Gazebo, and the drone's labelled 3D map.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">ARIVE: A Drone That Inspects Construction Sites</h2>
         <p class="course">Research · Dr. Bilal Kaddouh · LINK programme · Summer 2026 to now</p>
-        <p>ARIVE (Autonomous Robotic Inspection and Validation for Construction Environments) is an 18-month research project of the LINK programme, led by AUB and AUB Mediterraneo with Drs. Kaddouh, Papallas, Khoury, Hussein and Abou Ibrahim. Robots inspect a building while it is being built, compare what is there with the design model (BIM), and report problems to a digital twin.</p>
-        <p>My part is the drone: the first pass that explores and maps an unknown floor, and the first inspection checks. It grew out of my summer project, a vision-language agent for a sub-100 g indoor drone, where I built the PX4 and Gazebo simulation stack it now uses.</p>
-        <p class="short">What I built and tested</p>
+        <p>ARIVE is an 18-month LINK research project, led by AUB, in which robots inspect buildings under construction and compare them with the design model (BIM). My part is the drone that explores and maps each floor first.</p>
         <ul>
-          <li><b>Flying with no GPS:</b> a PX4 drone in Gazebo, on real building floors rebuilt from their plans, flying on its own LiDAR SLAM. I chose the SLAM by test: Point-LIO reaches 2.5 to 6 cm on real drone and building-site recordings.</li>
-          <li><b>A full scout mission:</b> take-off, exploration with no plan, stopping for people, mapping, return and landing, with 89.1 % of the floor seen and the map lined up with the BIM model to 0.8 cm.</li>
-          <li><b>A labelled 3D map:</b> neural networks that sort the map into walls, floor, ceiling, columns and clutter. Retrained on our floors, PointNet++ removes 89 % of the clutter (the published model: 58 %).</li>
-          <li><b>Inspection:</b> a trained camera detector merged with the LiDAR map, measuring limits found against a surveyor's scan (column size to 2 mm from 3 to 6 m), and all 35 tolerance checks of the concrete standard written as 40 automatic rule cards.</li>
+          <li>A PX4 drone in Gazebo flying on its own LiDAR SLAM, with no GPS.</li>
+          <li>A full scout mission: explore, map, return and land.</li>
+          <li>A labelled 3D map and 40 automatic tolerance checks from the concrete standard.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>89.1 %</b><span>of the floor seen on a scout mission</span></div>
@@ -327,10 +305,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> Hardware is slow and expensive to break, so I followed one rule: brain before body. Prove the software in simulation first, then fly it.</p>
-            <p><span class="prompt">My learning journey.</span> This was my first long research project with a team across two campuses. I learned to write my test rules down before the first SLAM run, and to record every decision with its reason, so results could be compared fairly weeks later.</p>
-            <p><span class="prompt">Challenges and growth.</span> Early SLAM results on one dataset looked poor. The cause was not the method but a timing fault in the data: the scans were stamped at their end. Correcting it dropped the errors from 5 to 11 cm to 2.5 to 5 cm and changed which method ranked first. Check the data before you judge the method. Ready-made detectors also found at most 28 % of the columns, which is why we trained our own.</p>
-            <p><span class="prompt">Impact and next steps.</span> The scout loop works in simulation. Next is moving it to the lab's real drone and testing the labelled map and the checks on real building sites.</p>
+            <p><span class="prompt">The starting point.</span> Prove the software in simulation before flying hardware.</p>
+            <p><span class="prompt">Challenges and growth.</span> Poor early SLAM results came from a timing fault in the data, not the method. Check the data first.</p>
           </div>
         </details>
       </div>
@@ -344,22 +320,21 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/vtol-render.jpg" alt="3D render of the fixed-wing VTOL UAV: a long straight wing, two booms with four lift motors, a pod fuselage and a V-tail" loading="lazy"><figcaption>The VTOL airframe, rendered for this portfolio from the model I prepared for the flight simulator: four lift motors on two booms, a cruise motor and a V-tail.</figcaption></figure>
+        <figure><img src="img/vtol-render.jpg" alt="3D render of the fixed-wing VTOL UAV: a long straight wing, two booms with four lift motors, a pod fuselage and a V-tail" loading="lazy"><figcaption>The VTOL airframe: four lift motors, a cruise motor and a V-tail.</figcaption></figure>
         <div class="thumbs">
           <figure><img src="img/vtol-tail-buckling.jpg" alt="Ansys result: first buckling mode of the V-tail skin, a small dimple near the root" loading="lazy"></figure>
           <figure><img src="img/uav-cad.jpg" alt="CAD assembly with measured distances from the centre of gravity to a lift motor" loading="lazy"></figure>
         </div>
-        <figcaption>Left: the first buckling mode of the V-tail skin, a dimple near the root. Right: motor positions measured from the centre of gravity for the simulator model.</figcaption>
+        <figcaption>The V-tail's first buckling mode, and the motor positions for the simulator.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">A Fixed-Wing VTOL UAV</h2>
         <p class="course">LAAS VTOL Technical Team · Flight controls and structures · September 2025 to now</p>
-        <p>The Lebanese Aerospace and Automotive Society team is building a fixed-wing VTOL UAV for emergency medical delivery. It takes off and lands like a quadcopter on four lift motors, then flies forward on a cruise propeller like a plane, so it needs no runway but keeps a plane's range.</p>
-        <p class="short">My part</p>
+        <p>LAAS is building a fixed-wing VTOL UAV for emergency medical delivery: it takes off like a quadcopter and cruises like a plane.</p>
         <ul>
-          <li><b>Flight simulation:</b> I lead the controls team's PX4 SITL work in Gazebo. I built the aircraft's simulator model, with each motor placed relative to the centre of gravity from the CAD, so the hover-to-cruise transition and PID tuning can be tested before anything flies.</li>
-          <li><b>V-tail FEA in Ansys:</b> a shell model of the carbon skin with solid spars and ribs, loaded with 550 Pa (never-exceed speed of 28 m/s, tail lift coefficient 0.8, factor 1.5). I compared 0.5, 0.75 and 1.0 mm skins.</li>
-          <li><b>Propulsion:</b> motor and propeller matching within the mass budget.</li>
+          <li>I lead the PX4 flight simulation in Gazebo, used to test the hover-to-cruise transition.</li>
+          <li>FEA of the carbon V-tail in Ansys: I recommended a 0.75 mm skin.</li>
+          <li>Motor and propeller selection within the mass budget.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>0.75 mm</b><span>carbon skin recommended (3 plies)</span></div>
@@ -371,9 +346,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">Theory meets practice.</span> Stress was never the problem in the tail: every skin was far below its allowable. Buckling of the top skin near the root decided the thickness, and at 0.5 mm the margin was too small once imperfections were included. The obvious check is not always the one that governs.</p>
-            <p><span class="prompt">Challenges and growth.</span> My first simulator model placed the motors wrong. The exported mesh had quietly moved its origin, so every distance from the centre of gravity was off. I caught it by checking the numbers against a second CAD tool, and now I verify coordinate frames before trusting any exported geometry.</p>
-            <p><span class="prompt">Next steps.</span> The tail's first vibration mode is about 34 Hz, close to 2,000 RPM, so it must be checked against the motor and propeller speeds, with a finer mesh to confirm the results.</p>
+            <p><span class="prompt">Theory meets practice.</span> Buckling, not stress, decided the tail skin thickness.</p>
+            <p><span class="prompt">Challenges and growth.</span> An exported model had quietly moved its origin. I now check coordinate frames first.</p>
           </div>
         </details>
       </div>
@@ -387,24 +361,22 @@
   <div class="wrap">
     <div class="prow">
       <div class="media">
-        <figure><img src="img/vip-assembly.jpg" alt="CAD of the amphibious UAV: a flying-boat hull fuselage with a high wing" loading="lazy"><figcaption>My first-pass assembly: a CL-415-proportioned fuselage with a planing hull and the 2.51 m wing.</figcaption></figure>
-        <figure><img src="img/vip-polars.jpg" alt="Chart of lift curves and drag polars of six airfoils at Reynolds number 300,000, with NACA 4417 highlighted" loading="lazy"><figcaption>Chart drawn for this portfolio from my XFLR5 results: the six airfoils I screened, with the chosen NACA 4417 in orange.</figcaption></figure>
+        <figure><img src="img/vip-assembly.jpg" alt="CAD of the amphibious UAV: a flying-boat hull fuselage with a high wing" loading="lazy"><figcaption>My first-pass assembly with the 2.51 m wing.</figcaption></figure>
+        <figure><img src="img/vip-polars.jpg" alt="Chart of lift curves and drag polars of six airfoils at Reynolds number 300,000, with NACA 4417 highlighted" loading="lazy"><figcaption>The six airfoils I screened in XFLR5 (chosen: NACA 4417, orange).</figcaption></figure>
         <div class="thumbs">
           <figure><img src="img/vip-wing-structure.jpg" alt="Wing internal structure: ribs, two spars and skin bays" loading="lazy"></figure>
           <figure><img src="img/vip-wing-fea.jpg" alt="Ansys result: deformation of the wing under a 6.6 g pull-up" loading="lazy"></figure>
         </div>
-        <figcaption>Left: the wing's internal structure (15 ribs, two spars). Right: the wing's deformation in the 6.6 g pull-up case.</figcaption>
+        <figcaption>The wing structure, and its deformation in a 6.6 g pull-up.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">A Water-Scooping UAV for Wildfires</h2>
         <p class="course">Vertically Integrated Projects (VIP) · Dr. Bilal Kaddouh · Spring 2026</p>
-        <p>Lebanon loses forest to wildfires every year, and the first 30 to 60 minutes decide how far a fire spreads. The VIP firefighting group is scaling the Canadair CL-415 water bomber down to a 2 m-class amphibious UAV that can test control and vision systems before a real fleet is built.</p>
-        <p>When I joined for a semester, the team had a hull drawing and a water-tank prototype but no sizing: no weight, wing area or power. My work filled that gap, step by step.</p>
+        <p>A 2 m-class amphibious UAV, scaled down from the CL-415 water bomber, to test firefighting systems. I joined for one semester and did the sizing the team was missing.</p>
         <ul>
-          <li><b>Sizing:</b> a 16-step Python tool that closes the weight loop: 10.5 kg take-off mass, 2.51 m span, 0.698 m² wing, 719 W, stall at 13.2 m/s.</li>
-          <li><b>Airfoils:</b> six candidates screened in XFLR5 from Re = 150,000 to 700,000. The team's original 23-series had 56 % more drag at cruise; NACA 4417 was chosen because it is easier to build than the slightly better 4412.</li>
-          <li><b>CAD:</b> a planing hull from the classic NACA seaplane literature, the fuselage, and a two-spar wing with 15 ribs and flaperons.</li>
-          <li><b>Wing FEA in Ansys</b> against FAR Part 23: a 6.6 g pull-up, a −2.64 g push-over and a yawed water landing. All passed, the lowest safety factor being 10.5.</li>
+          <li>A Python sizing tool: 10.5 kg, 2.51 m span.</li>
+          <li>Airfoil choice in XFLR5 (NACA 4417).</li>
+          <li>CAD of the hull and wing, and wing FEA against FAR Part 23.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>10.5 kg</b><span>sized take-off mass</span></div>
@@ -417,9 +389,7 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">The starting point.</span> The team had drawn a hull and chosen airfoils before anyone knew how heavy the aircraft would be. Numbers had to come before drawings.</p>
-            <p><span class="prompt">Challenges and growth.</span> The wing passed every load case with huge margins, and that was the warning: it weighed 7.35 kg, more than the 6.1 kg budget for the whole empty aircraft. A design that passes FEA is not finished; a safety factor of 10 means material that should not be there.</p>
-            <p><span class="prompt">Impact and next steps.</span> I left the group a clear path: thinner spars, a 0.5 mm skin (about 2 kg saved) and lighter ribs, then the fuselage structure and a full-aircraft CFD check of the drag assumptions.</p>
+            <p><span class="prompt">Challenges and growth.</span> The wing passed every load case but weighed more than the budget for the whole aircraft. Passing FEA does not make a good design.</p>
           </div>
         </details>
       </div>
@@ -433,11 +403,11 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/bci-test-setup.jpg" alt="Test session: EMG electrodes on a thigh wired to an Arduino breadboard, the red 3D-printed half-scale brace on the table and the live signal on a laptop" loading="lazy"><figcaption>A test session: EMG electrodes on the thigh, the Arduino circuit and the half-scale brace on the table, and the live signal on the laptop.</figcaption></figure>
-        <figure><img src="img/bci-emg-live.jpg" alt="Plot titled Live COM Stream: raw EMG from a leg muscle rising well above a flat orange threshold line during three shaded movement intervals and dropping back below it between them" loading="lazy"><figcaption>From my test recording (September 2025): the live EMG stream from the Arduino. Shaded bands are when the leg really moved; the orange line is the threshold calibrated at the start, and every 2-second window is scored against the truth.</figcaption></figure>
-        <figure><img src="img/bci-eeg-intervals.jpg" alt="EEG trace of one channel with the windows the model flagged as movement shaded red and the rest green" loading="lazy"><figcaption>The EEG side of the same test: one channel, with the windows the model flagged as movement in red.</figcaption></figure>
-        <figure><img src="img/bci-brace-cad.jpg" alt="SOLIDWORKS model of the knee brace: an exploded view of the thigh cuff, motor, gear reducer, hinge links and calf cuff, with front and side views of the assembled frame" loading="lazy"><figcaption>Version 1 of the brace in SOLIDWORKS: exploded view, then front and side. The motor and reducer sit on the knee hinge.</figcaption></figure>
-        <figure><img src="img/bci-brace-fea.jpg" alt="SOLIDWORKS static study of the brace frame: displacement plot on the left and von Mises stress plot on the right" loading="lazy"><figcaption>FEA of the brace frame in SOLIDWORKS: displacement on the left, von Mises stress on the right.</figcaption></figure>
+        <figure><img src="img/bci-test-setup.jpg" alt="Test session: EMG electrodes on a thigh wired to an Arduino breadboard, the red 3D-printed half-scale brace on the table and the live signal on a laptop" loading="lazy"><figcaption>A test session: EMG on the thigh and the half-scale brace.</figcaption></figure>
+        <figure><img src="img/bci-emg-live.jpg" alt="Plot titled Live COM Stream: raw EMG from a leg muscle rising well above a flat orange threshold line during three shaded movement intervals and dropping back below it between them" loading="lazy"><figcaption>Live EMG from the Arduino: the signal crosses the threshold when the leg moves.</figcaption></figure>
+        <figure><img src="img/bci-eeg-intervals.jpg" alt="EEG trace of one channel with the windows the model flagged as movement shaded red and the rest green" loading="lazy"><figcaption>The EEG side: windows flagged as movement in red.</figcaption></figure>
+        <figure><img src="img/bci-brace-cad.jpg" alt="SOLIDWORKS model of the knee brace: an exploded view of the thigh cuff, motor, gear reducer, hinge links and calf cuff, with front and side views of the assembled frame" loading="lazy"><figcaption>The full-size brace design in SOLIDWORKS.</figcaption></figure>
+        <figure><img src="img/bci-brace-fea.jpg" alt="SOLIDWORKS static study of the brace frame: displacement plot on the left and von Mises stress plot on the right" loading="lazy"><figcaption>FEA of the brace frame: displacement and stress.</figcaption></figure>
         <figure style="max-width:380px"><img src="img/bci-confusion.jpg" alt="Confusion matrix of the EEG model: 69 and 173 correct, 31 and 27 wrong, out of 300 test windows" loading="lazy"><figcaption>EEGNet's confusion matrix on 300 test windows: 242 classified correctly.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Signal flow of the brain-controlled knee brace: EEG through EEGNet and EMG from three leg muscles are fused into one movement decision that drives the brace">
@@ -462,18 +432,16 @@
 <line x1="550" y1="165" x2="588" y2="165" stroke="var(--mute)" stroke-width="2" marker-end="url(#arb)"/>
 </g></svg>
         </div>
-        <figcaption>Signal flow, drawn for this portfolio: brain and muscle signals must agree before the brace moves.</figcaption>
+        <figcaption>Brain and muscle signals must agree before the brace moves.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">A Brain-Controlled Knee Brace</h2>
         <p class="course">Project with Abdulrahman Kobeissi · September 2025 to now</p>
-        <p>People recovering from injury or living with weak legs could walk more easily with a powered knee brace, but the brace has to know when they want to move. I built a brain-computer interface that combines brain signals (EEG) with muscle signals (EMG) to detect that intent, using consumer-grade sensors to keep it affordable.</p>
+        <p>A knee brace that moves when the wearer means to: brain signals (EEG) and muscle signals (EMG) must agree before it acts.</p>
         <ul>
-          <li>An EEGNet deep-learning model in PyTorch that detects movement intent from EEG at 76.2 % accuracy.</li>
-          <li>A real-time EMG system on an Arduino that monitors three leg muscles with 42 ms latency.</li>
-          <li>A fusion algorithm that combines both signals for redundant control, with an end-to-end response under 100 ms.</li>
-          <li>A half-scale working prototype, 3D-printed in PLA with flexible TPU joints: 205 mm long, 48 g and 14 hours of printing, moved by small servos for the demonstration.</li>
-          <li>The full-size brace design: a modular frame 406 mm long with a two-hinge knee joint that follows the knee's natural motion, adjustable connectors, and 0 to 100° of bend. Under worst-case walking loads (an 80 N·m knee moment and three times body weight) our FEA gave a peak stress of 250 MPa in aluminium 7075, a safety factor of 2.0. Checking the size against body-measurement data showed the thigh cuff was 15 to 20 % too small for an average adult, so version 2 widens it.</li>
+          <li>EEG model (EEGNet): 76.2 % accuracy.</li>
+          <li>EMG on three leg muscles with an Arduino: 42 ms latency.</li>
+          <li>A 3D-printed half-scale prototype, and a full-size design checked with FEA.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>76.2 %</b><span>intent detection accuracy</span></div>
@@ -486,8 +454,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">My learning journey.</span> Brain signals from a consumer headset are noisy, and 76 % is not good enough to move someone's leg on its own. Instead of trusting one signal, the design asks two independent ones to agree, the same idea as redundancy in aircraft controls.</p>
-            <p><span class="prompt">Next steps.</span> Testing on more people and longer sessions, and closing the loop with the brace's actuator.</p>
+            <p><span class="prompt">My learning journey.</span> One noisy signal is not enough to move a leg, so two must agree.</p>
+            <p><span class="prompt">Next steps.</span> Test on more people and fit stronger motors.</p>
           </div>
         </details>
       </div>
@@ -525,18 +493,16 @@
 </g>
 </g></svg>
         </div>
-        <figcaption>The baseline hull, drawn for this portfolio from our design notes: one step under the hull, and a V-shaped bottom that flattens from bow to stern.</figcaption>
+        <figcaption>The stepped hull, drawn from our design notes.</figcaption>
       </div>
       <div>
         <h2 class="ptitle">An RC Speed Boat for a Pool Race</h2>
         <p class="course">MECH 421 · Manufacturing Processes I · Dr. Rami Fayad · Fall 2025</p>
-        <p>Teams of five had to design and build a remote-controlled boat no bigger than 450 × 250 × 200 mm, then race it the length of AUB's Charles Hostler pool, scored on how much load it carries and how fast it crosses. Every team got the same motor, propeller and battery, so the hull and the build were what made the difference. The course also asked us to use at least five manufacturing processes.</p>
-        <p>The team split into three streams. I was on hull geometry and hydrodynamics with two teammates, and ran the hull CFD in Ansys with one of them.</p>
+        <p>A remote-controlled boat, at most 450 mm long, raced across AUB's pool and scored on load and speed. Every team had the same motor, so the hull made the difference.</p>
         <ul>
-          <li><strong>Choosing a hull:</strong> we compared flat, V, catamaran and stepped hulls from the planing-hull literature and chose a stepped planing hull. A step lets air under the rear of the hull, so less of it drags through the water at speed.</li>
-          <li><strong>Setting the numbers from research:</strong> the step 245 mm from the transom, near the optimum position reported by the Naples systematic series of stepped hulls; 10 mm high, about 4 % of the beam; and a deadrise falling from 25° at the bow to 16° at the transom.</li>
-          <li><strong>Six hulls to compare:</strong> one step, two steps, a swept step, a triple step, and steeper and flatter bottoms, drawn in CAD so CFD could rank them.</li>
-          <li><strong>The build:</strong> a fibreglass-and-epoxy hull over a foam core, PLA printed parts, a motor mount adjustable from 0 to 5°, and electronic steering.</li>
+          <li>I worked on hull shape and ran the hull CFD in Ansys.</li>
+          <li>We chose a stepped planing hull and compared six versions.</li>
+          <li>Built in fibreglass over foam, with 3D-printed parts.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>450 mm</b><span>longest boat allowed</span></div>
@@ -548,8 +514,8 @@
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">My learning journey.</span> With the motor fixed for everyone, I had to win on shape, so I learned to read naval-architecture papers and turn their findings into dimensions we could cut. The race also forced a trade-off: a hull that carries more load sits deeper and drags more, so speed and load pulled the design in opposite directions.</p>
-            <p><span class="prompt">What I would do differently.</span> Build a quick foam test hull in the first weeks and tow it in the pool. Cheap tests would have told us earlier which CFD results to trust.</p>
+            <p><span class="prompt">My learning journey.</span> Turning naval-architecture papers into dimensions we could cut.</p>
+            <p><span class="prompt">What I would do differently.</span> Test a cheap foam hull in the pool early.</p>
           </div>
         </details>
       </div>
@@ -563,7 +529,7 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
-        <figure><img src="img/akhtabot-buildit.jpg" alt="Ibrahim Chahbaz and Karl Saliba sitting on a lab table next to the blue 3D-printed Akhtabot arm, with the Build It Weekend 8.0 second-place cheque for 300 dollars" loading="lazy"><figcaption>Karl Saliba and me with Akhtabot after taking 2nd place at Build It Weekend 8.0.</figcaption></figure>
+        <figure><img src="img/akhtabot-buildit.jpg" alt="Ibrahim Chahbaz and Karl Saliba sitting on a lab table next to the blue 3D-printed Akhtabot arm, with the Build It Weekend 8.0 second-place cheque for 300 dollars" loading="lazy"><figcaption>Karl Saliba and me with Akhtabot, 2nd place at Build It.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Diagram of a cable-driven continuum arm curling around a berry, with stepper motors pulling three cables and a camera spotting ripe berries">
 <defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#3c55b1" stop-opacity=".10"/><stop offset="1" stop-color="#c8703c" stop-opacity=".14"/></linearGradient></defs>
@@ -598,18 +564,16 @@
       <div>
         <h2 class="ptitle">Akhtabot: A Soft Robotic Arm</h2>
         <p class="course">Build-it hackathon · AUB Robotics Club and MSFEA · 2nd place of about 60 · 2026</p>
-        <p>In 42 hours, Karl Saliba and I, a team of two among teams of four, built Akhtabot, a continuum robotic arm inspired by the SpiRobs research paper. Instead of a rigid gripper that clamps, the arm curls around an object, which makes it gentle enough for fragile produce such as berries in a vertical farm, and cheap to make.</p>
+        <p>In 42 hours, Karl Saliba and I built a soft robotic arm that curls around fragile fruit instead of clamping it, and placed 2nd of about 60 teams.</p>
         <ul>
-          <li>The arm is 3D-printed in flexible TPU and bent by stepper motors that tension and release cables.</li>
-          <li>A custom linear actuator system gives it three degrees of freedom.</li>
-          <li>A live camera feed with computer vision spots ripe berries and starts an automatic grab, lift and drop into a basket.</li>
+          <li>3D-printed in TPU, bent by cables and stepper motors.</li>
+          <li>A camera finds ripe berries and starts the grab.</li>
         </ul>
         <ul class="tags"><li>Soft robotics</li><li>3D printing (TPU)</li><li>Stepper motors</li><li>Computer vision</li><li>Rapid prototyping</li></ul>
         <details class="more">
           <summary>Reflection</summary>
           <div class="body">
-            <p><span class="prompt">Challenges and growth.</span> With two people and 42 hours, we could not build everything properly, so we decided early what had to work for the demo (the curl and the grab) and kept everything else simple.</p>
-            <p><span class="prompt">Impact and takeaways.</span> Reading a research paper and turning it into a working prototype in two days showed me how fast an idea can be tested when the team commits to one clear goal.</p>
+            <p><span class="prompt">Challenges and growth.</span> With 42 hours, we chose early what had to work and kept the rest simple.</p>
           </div>
         </details>
       </div>
@@ -626,29 +590,29 @@
       <div class="card">
         <h3>Conveyor safety vision, Tadweer Group</h3>
         <p class="when">Independent · with Tadweer Group, Abu Dhabi · 2026</p>
-        <p>A YOLOv8 model that spots rebar, metal, wood, plastic and wire on a conveyor feeding a crusher at a construction-waste recycling plant: 95 to 99 % mAP@50 on 8,000+ images merged from six datasets.</p>
+        <p>A YOLOv8 model that spots metal, wood and plastic on a recycling-plant conveyor: 95 to 99 % mAP@50.</p>
       </div>
       <div class="card">
         <h3>EduSustain, Beirut 2030</h3>
         <img class="cardpic" src="img/edusustain-award.jpg" alt="The EduSustain team on stage holding the Best Interdisciplinary Team certificate at AUB STEM Week" loading="lazy">
         <p class="when">Team project · September to November 2025 · Best Interdisciplinary Team Award</p>
-        <p>A bilingual (Arabic and English) app prototype that teaches the UN Sustainable Development Goals to children aged 9 to 13 through stories, short lessons and streaks, designed to work offline, with a feasibility study for schools. It won the Best Interdisciplinary Team Award at AUB's STEM for Sustainability Challenge.</p>
+        <p>A bilingual app that teaches children aged 9 to 13 the UN Sustainable Development Goals.</p>
       </div>
       <div class="card">
         <h3>PowerStep energy harvesting</h3>
         <div class="cardpics"><img src="img/powerstep-cad.jpg" alt="SOLIDWORKS model of a paver on four spring-loaded posts with a central generator" loading="lazy"><img src="img/powerstep-gears.jpg" alt="Gear train with bevel gears, springs and a generator shaft" loading="lazy"><img src="img/powerstep-wireframe.jpg" alt="Wireframe of the paver frame with gear trains at two corners" loading="lazy"><img src="img/powerstep-fea.jpg" alt="Von Mises stress on the paver top plate under walking load, far below yield" loading="lazy"></div>
         <p class="when">MSFEA · June to October 2025</p>
-        <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with CAD and FEA under walking loads, MATLAB/Simulink energy analysis against a 75 % capture benchmark, and a cost and payback study of the busiest spots on campus.</p>
+        <p>Pavers that turn footsteps into electricity: three mechanisms compared with CAD, FEA and Simulink.</p>
       </div>
             <div class="card">
         <h3>Stair-climbing robot</h3>
         <p class="when">MECH 332</p>
-        <p>An Arduino-controlled robot that carries tools up stairs on curved-spoke tri-wheels, with kinematic analysis, FEA and 3D-printed parts.</p>
+        <p>An Arduino robot that carries tools up stairs on tri-wheels.</p>
       </div>
       <div class="card">
         <h3>Automated irrigation</h3>
         <p class="when">MECH 430</p>
-        <p>A sensor-based irrigation system: LabVIEW control on NI myDAQ hardware that runs the pump from soil and weather readings, with manual override and alerts.</p>
+        <p>LabVIEW control that runs a pump from soil and weather readings.</p>
       </div>
     </div>
     <div class="pager"><a href="experiences.html">← Experiences/Co-curriculars</a><a href="fyp-highlights.html">FYP Highlights →</a></div>
