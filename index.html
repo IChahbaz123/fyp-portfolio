@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 </head>
 <body>
@@ -45,7 +45,7 @@
   <div class="wrap">
     <h2 class="head">About Me</h2>
     <p class="lead">I am in my final year of Mechanical Engineering at AUB, with a second degree in Statistics. Most of my work sits where the two meet: simulating how heat and fluids behave, then using data to make sense of the results.</p>
-    <p>My final year project designs liquid cold plates for AI chips. I run the CFD in Ansys Fluent on AUB's Octopus HPC cluster, and our reduced-order model lets us search thousands of designs that Fluent alone could never cover. Beyond the FYP, I have worked on robot safety in 3D concrete printing, a drone that inspects construction sites, and a fixed-wing VTOL UAV.</p>
+    <p>My final year project designs liquid cold plates for AI chips. I run the CFD in Ansys Fluent, and our reduced-order model lets us search thousands of designs that Fluent alone could never cover. Beyond the FYP, I have worked on robot safety in 3D concrete printing, a drone that inspects construction sites, and a fixed-wing VTOL UAV.</p>
     <p>I also like building things I can test: a ball-and-beam controller, a 3D-scanning rig for prosthetics clinics, a brain-controlled knee brace, and a CFD solver I wrote from scratch. Each project on this site comes with its reports and results, and a short note on what it taught me.</p>
     <div class="docs">
       <a class="btn" href="fyp-highlights.html">My final year project</a>
@@ -67,7 +67,32 @@
           <p class="role"><b>American University of Beirut</b></p>
           <p class="when">September 2023 to June 2028 (expected)</p>
           <p>Dual degree: Bachelor of Engineering in Mechanical Engineering and Bachelor of Science in Statistics. Dean's Honor List.</p>
-          <p class="muted">Recent courses: Final Year Project I (MECH 501), Micro Flows (MECH 607), Computational Fluid Dynamics (MECH 663), Design of Thermal Systems (MECH 510), Control Systems and Lab (MECH 436 and 436L), Product Design and Development (MECH 525), and statistics courses in inference, regression and ANOVA.</p>
+          <details class="more courses">
+            <summary>Mechanical core courses completed</summary>
+            <div class="body">
+            <ul class="muted">
+              <li>MECH 201: Computer Aided Drawing and Design</li>
+              <li>MECH 230: Dynamics</li>
+              <li>MECH 310: Thermodynamics I</li>
+              <li>MECH 314: Introduction to Fluid Mechanics</li>
+              <li>MECH 320: Mechanics of Materials</li>
+              <li>MECH 332: Mechanics of Machines</li>
+              <li>MECH 340: Engineering Materials</li>
+              <li>MECH 341: Materials Lab</li>
+              <li>MECH 410L: Thermal Fluid Laboratory</li>
+              <li>MECH 412: Heat Transfer</li>
+              <li>MECH 414: Thermodynamics II</li>
+              <li>MECH 420: Mechanical Design I</li>
+              <li>MECH 421: Manufacturing Processes I</li>
+              <li>MECH 430: Process Instrumentation and Measurements</li>
+              <li>MECH 432: Dynamic System Analysis</li>
+              <li>MECH 436: Control Systems</li>
+              <li>MECH 510: Design of Thermal Systems</li>
+              <li>MECH 525: Product Design and Development</li>
+            </ul>
+            <p class="muted" style="margin-top:10px"><b>Technical electives:</b> MECH 607 Micro Flows, MECH 663 Computational Fluid Dynamics</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="ib">
@@ -75,7 +100,7 @@
         <div>
           <h2 class="head">Skills</h2>
           <ul>
-            <li><b>Simulation:</b> Ansys Fluent (conjugate heat transfer, radiation, transient flow), FEA, batch runs on the Octopus HPC cluster</li>
+            <li><b>Simulation:</b> Ansys Fluent (conjugate heat transfer, radiation, transient flow), FEA</li>
             <li><b>Design and fabrication:</b> SOLIDWORKS, AutoCAD, 3D printing (FDM and SLA), laser cutting, composite layup</li>
             <li><b>Programming and data:</b> Python, PyTorch, MATLAB and Simulink, LabVIEW, regression, design of experiments, YOLOv8</li>
             <li><b>Robotics and embedded:</b> Arduino, ESP32, Raspberry Pi, PX4 SITL with Gazebo, ROS, sensor fusion</li>
@@ -108,32 +133,32 @@
     <div class="icon-grid">
       <div class="ib solo">
         <div>
-          <h3 class="sub-head">Strength: turning a messy problem into a pipeline</h3>
-          <p>During my internship we started from raw inverter files in more than one format. I built parsers and checks until our daily totals matched the plant portal within 0.5 kWh in all 20 months we could compare, and only then did we build models on top. I used the same habit in my FYP, where every CFD case goes through the same scripted post-processing before it enters a correlation.</p>
+          <h3 class="sub-head">Strength: managing many things at once</h3>
+          <p>Over the past year I held a research internship and worked as a research assistant for two professors, all alongside a full course load. I keep each one moving with clear weekly goals and short, honest updates.</p>
         </div>
       </div>
       <div class="ib solo">
         <div>
-          <h3 class="sub-head">Strength: reading physics with a statistician's eye</h3>
-          <p>My statistics courses changed how I read simulations. I now treat a set of CFD runs like an experiment: plan the test matrix, check mesh sensitivity, fit a model and report its error and range, not just the contour plot. Our wavy-channel correlation, fitted on 404 CFD results, is the clearest example.</p>
+          <h3 class="sub-head">Strength: looking past the surface</h3>
+          <p>I don't take a result at face value. I dig into why it happens, and my statistics degree helps: I treat a set of simulations like an experiment, check how sensitive the answer is, and report the error, not just the picture.</p>
         </div>
       </div>
       <div class="ib solo">
         <div>
-          <h3 class="sub-head">Challenge: saying yes to too much</h3>
-          <p>In summer 2026 I ran research with three supervisors, an internship and a start-up at the same time. The work got done, but depth suffered and some deadlines came under pressure. I now protect long blocks of time for the one or two threads that matter most and keep the rest in maintenance mode.</p>
+          <h3 class="sub-head">Challenge: being overly ambitious</h3>
+          <p>In projects I often follow side paths to make the work as good as it can be, but it takes longer to finish. I now agree early on what "done" means and keep extra ideas for later.</p>
         </div>
       </div>
       <div class="ib solo">
         <div>
-          <h3 class="sub-head">Challenge: writing for the reader</h3>
-          <p>Reviewers of our FYP proposal praised the literature review but asked us to separate confirmed requirements from provisional ones and to organise the method more clearly. I now put the main point first and keep assumptions apart from facts, in reports and on slides.</p>
+          <h3 class="sub-head">Challenge: getting too narrow at times</h3>
+          <p>In the FYP I spent two to three weeks on a detailed header model, sure it was the way we had to go. In the end we replaced it with a simple assumption. I now step back sooner and ask whether a simpler path would do.</p>
         </div>
       </div>
     </div>
     <div class="reflection">
       <h3>A lesson I carried into a new situation</h3>
-      <p>In my urban canyon research I learned, the slow way, not to trust a simulation until it reproduces a known case and stops changing when the mesh is refined. When our FYP team planned the cold plate work, I pushed for the same rule from the start: every reduced-order model is checked against a CFD case before it is used to choose a design. It paid off when our first straight-channel model was 14 % off in pressure drop; two physical corrections brought it within 2.6 %. The drone project taught me a second habit I now use everywhere: prove the cheap, safe version first (simulation, software, surrogate) before spending money on hardware.</p>
+      <p>In my urban canyon research I learned not to trust a simulation until it reproduces a known case and stops changing when the mesh is refined. I brought the same rule to the FYP: every reduced-order model is checked against CFD before we use it to choose a design, which is how we caught and fixed the errors in our first model. The headers taught me the other half of the lesson: test an assumption early, before weeks go into one path.</p>
     </div>
   </div>
 </section>
@@ -142,7 +167,7 @@
   <div class="wrap">
     <h2 class="head">Where I Am Heading</h2>
     <div class="icon-grid three">
-      <div class="card"><h3>This year</h3><p>Finish the FYP with an optimised, CFD-verified cold plate design for the V100 GPU, and submit the urban canyon study as a paper.</p></div>
+      <div class="card"><h3>This year</h3><p>Finish the FYP with an optimised, CFD-verified cold plate design for the V100 GPU, and keep developing the urban canyon study.</p></div>
       <div class="card"><h3>Summer 2027</h3><p>A research or industry internship in thermal and fluid systems: cooling, energy, or machine learning for engineering.</p></div>
       <div class="card"><h3>After AUB</h3><p>Graduate study in thermal-fluid science and scientific machine learning, working on cooling for data centres and low-energy buildings.</p></div>
     </div>
