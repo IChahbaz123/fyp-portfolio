@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=3">
 <noscript><style>.menu{display:flex!important}.menu-toggle{display:none!important}</style></noscript>
 </head>
 <body>
@@ -67,7 +67,7 @@
         <div class="docs">
           <a class="btn" href="fyp-highlights.html">FYP journey and reflection</a>
           <a class="btn ghost" href="docs/fyp-fall-presentation.pdf" target="_blank" rel="noopener">Fall presentation (PDF)</a>
-          <a class="btn ghost" href="docs/fyp-project-agreement-pdaf.pdf" target="_blank" rel="noopener">Project agreement (PDF)</a>
+          <a class="btn ghost" href="docs/fyp-fall-report.pdf" target="_blank" rel="noopener">Fall final report (PDF)</a>
           <a class="btn ghost" href="docs/mech607-straight-channel-rom-slides.pdf" target="_blank" rel="noopener">Reduced-order model slides (PDF)</a>
         </div>
         <ul class="tags"><li>Ansys Fluent</li><li>MATLAB ROM</li><li>HPC</li><li>Correlation fitting</li><li>NSGA-II</li></ul>
@@ -433,9 +433,12 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
+        <figure><img src="img/bci-test-setup.jpg" alt="Test session: EMG electrodes on a thigh wired to an Arduino breadboard, the red 3D-printed half-scale brace on the table and the live signal on a laptop" loading="lazy"><figcaption>A test session: EMG electrodes on the thigh, the Arduino circuit and the half-scale brace on the table, and the live signal on the laptop.</figcaption></figure>
         <figure><img src="img/bci-emg-live.jpg" alt="Plot titled Live COM Stream: raw EMG from a leg muscle rising well above a flat orange threshold line during three shaded movement intervals and dropping back below it between them" loading="lazy"><figcaption>From my test recording (September 2025): the live EMG stream from the Arduino. Shaded bands are when the leg really moved; the orange line is the threshold calibrated at the start, and every 2-second window is scored against the truth.</figcaption></figure>
         <figure><img src="img/bci-eeg-intervals.jpg" alt="EEG trace of one channel with the windows the model flagged as movement shaded red and the rest green" loading="lazy"><figcaption>The EEG side of the same test: one channel, with the windows the model flagged as movement in red.</figcaption></figure>
         <figure><img src="img/bci-brace-cad.jpg" alt="SOLIDWORKS model of the knee brace: an exploded view of the thigh cuff, motor, gear reducer, hinge links and calf cuff, with front and side views of the assembled frame" loading="lazy"><figcaption>Version 1 of the brace in SOLIDWORKS: exploded view, then front and side. The motor and reducer sit on the knee hinge.</figcaption></figure>
+        <figure><img src="img/bci-brace-fea.jpg" alt="SOLIDWORKS static study of the brace frame: displacement plot on the left and von Mises stress plot on the right" loading="lazy"><figcaption>FEA of the brace frame in SOLIDWORKS: displacement on the left, von Mises stress on the right.</figcaption></figure>
+        <figure style="max-width:380px"><img src="img/bci-confusion.jpg" alt="Confusion matrix of the EEG model: 69 and 173 correct, 31 and 27 wrong, out of 300 test windows" loading="lazy"><figcaption>EEGNet's confusion matrix on 300 test windows: 242 classified correctly.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Signal flow of the brain-controlled knee brace: EEG through EEGNet and EMG from three leg muscles are fused into one movement decision that drives the brace">
 <defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mute)"/></marker>
@@ -469,7 +472,8 @@
           <li>An EEGNet deep-learning model in PyTorch that detects movement intent from EEG at 76.2 % accuracy.</li>
           <li>A real-time EMG system on an Arduino that monitors three leg muscles with 42 ms latency.</li>
           <li>A fusion algorithm that combines both signals for redundant control, with an end-to-end response under 100 ms.</li>
-          <li>The brace itself: a modular frame 406 mm long with a two-hinge knee joint that follows the knee's natural motion, adjustable connectors, and 0 to 100° of bend. Under worst-case walking loads (an 80 N·m knee moment and three times body weight) our FEA gave a peak stress of 250 MPa in aluminium 7075, a safety factor of 2.0. Checking the size against body-measurement data showed the thigh cuff was 15 to 20 % too small for an average adult, so version 2 widens it.</li>
+          <li>A half-scale working prototype, 3D-printed in PLA with flexible TPU joints: 205 mm long, 48 g and 14 hours of printing, moved by small servos for the demonstration.</li>
+          <li>The full-size brace design: a modular frame 406 mm long with a two-hinge knee joint that follows the knee's natural motion, adjustable connectors, and 0 to 100° of bend. Under worst-case walking loads (an 80 N·m knee moment and three times body weight) our FEA gave a peak stress of 250 MPa in aluminium 7075, a safety factor of 2.0. Checking the size against body-measurement data showed the thigh cuff was 15 to 20 % too small for an average adult, so version 2 widens it.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>76.2 %</b><span>intent detection accuracy</span></div>
@@ -477,6 +481,7 @@
           <div class="fact"><b>&lt; 100 ms</b><span>end-to-end response</span></div>
           <div class="fact"><b>282</b><span>test intervals checked</span></div>
         </div>
+        <div class="docs"><a class="btn" href="docs/bci-prototype-report.pdf" target="_blank" rel="noopener">Prototype testing report (PDF, 25 pages)</a></div>
         <ul class="tags"><li>PyTorch</li><li>Signal processing</li><li>Arduino</li><li>SOLIDWORKS</li><li>FEA</li></ul>
         <details class="more">
           <summary>Reflection</summary>
@@ -558,6 +563,7 @@
   <div class="wrap">
     <div class="prow flip">
       <div class="media">
+        <figure><img src="img/akhtabot-buildit.jpg" alt="Ibrahim Chahbaz and Karl Saliba sitting on a lab table next to the blue 3D-printed Akhtabot arm, with the Build It Weekend 8.0 second-place cheque for 300 dollars" loading="lazy"><figcaption>Karl Saliba and me with Akhtabot after taking 2nd place at Build It Weekend 8.0.</figcaption></figure>
         <div class="svgbox fit">
 <svg viewBox="0 0 760 330" role="img" aria-label="Diagram of a cable-driven continuum arm curling around a berry, with stepper motors pulling three cables and a camera spotting ripe berries">
 <defs><linearGradient id="ga" x1="0" x2="1"><stop offset="0" stop-color="#3c55b1" stop-opacity=".10"/><stop offset="1" stop-color="#c8703c" stop-opacity=".14"/></linearGradient></defs>
@@ -624,11 +630,13 @@
       </div>
       <div class="card">
         <h3>EduSustain, Beirut 2030</h3>
+        <img class="cardpic" src="img/edusustain-award.jpg" alt="The EduSustain team on stage holding the Best Interdisciplinary Team certificate at AUB STEM Week" loading="lazy">
         <p class="when">Team project · September to November 2025 · Best Interdisciplinary Team Award</p>
         <p>A bilingual (Arabic and English) app prototype that teaches the UN Sustainable Development Goals to children aged 9 to 13 through stories, short lessons and streaks, designed to work offline, with a feasibility study for schools. It won the Best Interdisciplinary Team Award at AUB's STEM for Sustainability Challenge.</p>
       </div>
       <div class="card">
         <h3>PowerStep energy harvesting</h3>
+        <div class="cardpics"><img src="img/powerstep-cad.jpg" alt="SOLIDWORKS model of a paver on four spring-loaded posts with a central generator" loading="lazy"><img src="img/powerstep-gears.jpg" alt="Gear train with bevel gears, springs and a generator shaft" loading="lazy"><img src="img/powerstep-wireframe.jpg" alt="Wireframe of the paver frame with gear trains at two corners" loading="lazy"><img src="img/powerstep-fea.jpg" alt="Von Mises stress on the paver top plate under walking load, far below yield" loading="lazy"></div>
         <p class="when">MSFEA · June to October 2025</p>
         <p>A campus feasibility study for footstep energy-harvesting pavers: rack-and-pinion, lead-screw and clutch mechanisms compared with CAD and FEA under walking loads, MATLAB/Simulink energy analysis against a 75 % capture benchmark, and a cost and payback study of the busiest spots on campus.</p>
       </div>
