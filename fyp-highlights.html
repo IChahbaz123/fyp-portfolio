@@ -30,7 +30,7 @@
 <div class="hero">
   <div class="wrap">
     <h1>FYP Highlights</h1>
-    <p class="sub">Microchannel cold plate optimisation for AI data centre cooling · MECH 501 and 502 · Group 16</p>
+    <p class="sub">Microchannel cold plate optimisation for AI data centre cooling · MECH 501 and 502</p>
   </div>
 </div>
 
@@ -61,10 +61,9 @@
         <p>Five blocks: (1) a fast reduced-order model of the plate for each channel family, (2) CFD to validate it and to fit the heat transfer and friction correlations it needs, (3) a genetic-algorithm optimiser (NSGA-II) that trades GPU and memory temperature against pumping power, (4) a model of the direct air capture unit, and (5) the coupling between plate and capture unit.</p>
         <p class="short" style="color:#ffd2b5">My role</p>
         <ul>
-          <li>Built the non-uniform GPU heat map: AccelWattch power simulations of four workloads, per streaming multiprocessor, turned into a 238 W design load over the die and four memory stacks.</li>
-          <li>Ran our team's wavy-channel CFD campaign on the AUB Octopus cluster and helped fit the heat-transfer and friction correlations, now based on 404 CFD results.</li>
-          <li>Built the header (flow distribution) model, and wrote the developing-flow closures and pressure circuit of the reduced-order model.</li>
-          <li>Presented the objectives, the channel designs, the wavy correlations and the next steps at the fall final presentation.</li>
+          <li><b>CFD:</b> ran our wavy-channel CFD campaign and fitted the heat-transfer and friction correlations from it.</li>
+          <li><b>Reduced-order model:</b> built the model of the plate with the team, and checked it against Fluent.</li>
+          <li><b>GPU heat map:</b> turned power simulations into the 238 W design load on the chip.</li>
         </ul>
         <div class="facts">
           <div class="fact"><b>238 W</b><span>design load on the V100 and 4 HBM stacks</span></div>
@@ -122,9 +121,8 @@
       <h3>Learning to Trust a Model</h3>
       <p><span class="prompt">The mindset of an engineer.</span> The biggest thing this project taught me is that an engineer's first job is to know how much to trust a number. Every model we built, from the GPU heat map to the cold plate model to the wavy-channel correlation, was checked against something independent before we used it. Dr. Lakkis's rule stayed with me: laminar CFD can be trusted without experiments if the boundary conditions, properties, mesh and time step are handled properly. That is a responsibility, not a shortcut.</p>
       <p><span class="prompt">Tackling challenges together.</span> Our work is split into blocks, and each of us owns one, but the blocks only work if they agree. When our first comparison with Fluent was off, the fix came from people talking across blocks: the CFD side showed where the error was, and the model side found the missing physics. Weekly meetings with Prof. Knio at KAUST taught us to prepare short, precise updates and to say clearly what we did not know yet.</p>
-      <p><span class="prompt">Skills I will carry forward.</span> Running and organising more than a hundred CFD cases on a shared cluster, fitting a correlation and reporting its range and error, and writing for a reader who was not in the room. These are the skills I want to use in graduate study on cooling and energy.</p>
+      <p><span class="prompt">Skills I will carry forward.</span> Streamlining the work, and the way we treat the literature: we read papers in full and rebuild their results before we use them. Our meetings questioned that review hard, so every step was checked before the next one, and the project moved strategically, one step at a time.</p>
       <p><span class="prompt">How it shapes my future.</span> Data centres are becoming one of the largest new loads on the grid. This project showed me that the way we cool a single chip decides how much energy is spent just moving water, and whether the heat can be reused. In the spring we optimise the design and couple it to carbon capture, and I want to keep working on exactly this kind of problem.</p>
-      <p class="wc">About 300 words.</p>
     </div>
     <div class="pager"><a href="projects.html">← Projects</a><a href="index.html">Home →</a></div>
   </div>
